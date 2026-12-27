@@ -883,6 +883,8 @@
     padding: 20px 22px 14px;
     margin-bottom: 14px;
     box-shadow: 0 3px 16px rgba(46, 33, 19, 0.08);
+    max-width: 100%;
+    overflow: hidden;
   }
   .po-cover::before {
     content: "";
@@ -914,13 +916,14 @@
     display: flex; flex-direction: column; align-items: center; gap: 4px;
     color: var(--wax); font-family: var(--font-display); font-size: 13px; font-weight: 700;
   }
-  .route-wrap { margin-top: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .route-svg { width: 100%; min-width: 540px; height: auto; display: block; }
+  .route-wrap { margin-top: 10px; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .route-svg { width: 100%; min-width: 620px; height: auto; display: block; }
   .rt-node { cursor: pointer; }
   .rt-node:hover circle { filter: brightness(1.06); }
-  .rt-lbl { font-family: var(--font-display); font-size: 15px; font-weight: 700; fill: var(--text); }
+  .rt-lbl { font-family: var(--font-display); font-size: 14px; font-weight: 700; fill: var(--text); }
   .rt-lbl-now { fill: var(--plum); }
   .rt-sub { font-family: var(--font-ui); font-size: 10.6px; fill: var(--muted); }
+  .po-ic { color: var(--ochre); font-size: 11px; line-height: 1.9; text-align: center; }
 
   /* PREVIOUSLY ON / PLAYER HUB */
   .po-hero {
@@ -1105,16 +1108,19 @@
     .bento-2, .bento-2-eq, .growth-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
-    .topbar-inner { padding: 7px 12px 0; }
-    .brand-row { flex-wrap: nowrap; align-items: center; padding-bottom: 6px; }
+    html, body { max-width: 100vw; overflow-x: hidden; }
+    .topbar-inner { padding: 7px 10px 0; }
+    .brand-row { flex-wrap: wrap; align-items: center; gap: 6px; padding-bottom: 6px; }
     .kbd-hint { display: none; }
-    .top-controls { gap: 4px; }
-    .top-controls .btn { padding: 4px 8px; font-size: 11.8px; }
-    .po-cover { padding: 14px 13px 10px; }
-    .po-cover-main h2 { font-size: 24px; }
+    .top-controls { gap: 4px; width: 100%; justify-content: flex-start; }
+    .top-controls .btn { padding: 4px 8px; font-size: 11.5px; }
+    .po-cover { padding: 13px 12px 10px; }
+    .po-cover-main h2 { font-size: 23px; }
+    .po-lead { font-size: 12.8px; }
     .wax-seal { display: none; }
     .po-hero { padding: 12px 12px; }
     .po-hero h3 { font-size: 19px; }
+    .po-list li { font-size: 12.8px; grid-template-columns: 16px 1fr; gap: 6px; }
     .party-strip { grid-template-columns: repeat(2, 1fr); }
     .brand { gap: 2px; min-width: 0; }
     .brand h1 { font-size: 16px; }
@@ -1207,45 +1213,45 @@
       </div>
       
     <div class="route-wrap" aria-label="Маршрут кампании по Приграничью">
-      <svg class="route-svg" viewBox="0 0 820 116" xmlns="http://www.w3.org/2000/svg">
-        <path d="M 78 52 C 165 26, 225 78, 286 52" fill="none" stroke="var(--sage)" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M 286 52 C 350 28, 395 28, 464 52" fill="none" stroke="var(--ochre)" stroke-width="2.2" stroke-dasharray="5 5" stroke-linecap="round"/>
-        <path d="M 464 52 C 535 76, 580 76, 628 52" fill="none" stroke="var(--terra)" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
-        <path d="M 628 52 C 685 32, 718 42, 748 52" fill="none" stroke="var(--border)" stroke-width="1.8" stroke-dasharray="3 6" stroke-linecap="round"/>
+      <svg class="route-svg" viewBox="0 0 920 116" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 90 48 C 155 24, 210 72, 275 48" fill="none" stroke="var(--sage)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M 275 48 C 340 24, 395 24, 460 48" fill="none" stroke="var(--ochre)" stroke-width="2.2" stroke-dasharray="5 5" stroke-linecap="round"/>
+        <path d="M 460 48 C 525 72, 580 72, 645 48" fill="none" stroke="var(--terra)" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+        <path d="M 645 48 C 710 26, 765 36, 830 48" fill="none" stroke="var(--border)" stroke-width="1.8" stroke-dasharray="3 6" stroke-linecap="round"/>
 
         <g class="rt-node rt-done" onclick="jumpCheckpoint('novoselye')">
-          <circle cx="78" cy="52" r="11" fill="var(--surface)" stroke="var(--sage)" stroke-width="2.4"/>
-          <path d="M73.5 52l3 3 6-6.5" fill="none" stroke="var(--sage)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="78" y="81" text-anchor="middle" class="rt-lbl">Новоселье</text>
-          <text x="78" y="96" text-anchor="middle" class="rt-sub">S1-S3 · закрыто</text>
+          <circle cx="90" cy="48" r="11" fill="var(--surface)" stroke="var(--sage)" stroke-width="2.4"/>
+          <path d="M85.5 48l3 3 6-6.5" fill="none" stroke="var(--sage)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="90" y="79" text-anchor="middle" class="rt-lbl">Новоселье</text>
+          <text x="90" y="95" text-anchor="middle" class="rt-sub">S1-S3 · закрыто</text>
         </g>
 
         <g class="rt-node rt-now" onclick="jumpCheckpoint('prival')">
-          <circle cx="286" cy="52" r="18" fill="var(--plum-soft)" stroke="var(--plum)" stroke-width="1" stroke-dasharray="3 3"/>
-          <circle cx="286" cy="52" r="11" fill="var(--plum)" stroke="var(--surface)" stroke-width="2"/>
-          <circle cx="286" cy="52" r="3.6" fill="#FAF5EB"/>
-          <text x="286" y="81" text-anchor="middle" class="rt-lbl rt-lbl-now">«Привал Путника»</text>
-          <text x="286" y="96" text-anchor="middle" class="rt-sub">отряд сейчас здесь</text>
+          <circle cx="275" cy="48" r="18" fill="var(--plum-soft)" stroke="var(--plum)" stroke-width="1" stroke-dasharray="3 3"/>
+          <circle cx="275" cy="48" r="11" fill="var(--plum)" stroke="var(--surface)" stroke-width="2"/>
+          <circle cx="275" cy="48" r="3.6" fill="#FAF5EB"/>
+          <text x="275" y="79" text-anchor="middle" class="rt-lbl rt-lbl-now">«Привал Путника»</text>
+          <text x="275" y="95" text-anchor="middle" class="rt-sub">отряд сейчас здесь</text>
         </g>
 
         <g class="rt-node rt-done" onclick="jumpToChapter(3,9)">
-          <circle cx="464" cy="52" r="10" fill="var(--surface)" stroke="var(--ochre)" stroke-width="2.2"/>
-          <circle cx="464" cy="52" r="3.2" fill="var(--ochre)"/>
-          <text x="464" y="81" text-anchor="middle" class="rt-lbl">Зелёные холмы</text>
-          <text x="464" y="96" text-anchor="middle" class="rt-sub">ферма Гаса · мантикора</text>
+          <circle cx="460" cy="48" r="10" fill="var(--surface)" stroke="var(--ochre)" stroke-width="2.2"/>
+          <circle cx="460" cy="48" r="3.2" fill="var(--ochre)"/>
+          <text x="460" y="79" text-anchor="middle" class="rt-lbl">Зелёные холмы</text>
+          <text x="460" y="95" text-anchor="middle" class="rt-sub">ферма Гаса · мантикора</text>
         </g>
 
         <g class="rt-node rt-next" onclick="openWorldSub('clues','clue-3')">
-          <circle cx="628" cy="52" r="11" fill="var(--terra-soft)" stroke="var(--terra)" stroke-width="2.2"/>
-          <text x="628" y="56.5" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="var(--terra)">?</text>
-          <text x="628" y="81" text-anchor="middle" class="rt-lbl">Гробница Пирама</text>
-          <text x="628" y="96" text-anchor="middle" class="rt-sub">цель S4 · 6 пропавших</text>
+          <circle cx="645" cy="48" r="11" fill="var(--terra-soft)" stroke="var(--terra)" stroke-width="2.2"/>
+          <text x="645" y="52.5" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="var(--terra)">?</text>
+          <text x="645" y="79" text-anchor="middle" class="rt-lbl">Гробница Пирама</text>
+          <text x="645" y="95" text-anchor="middle" class="rt-sub">цель S4 · 6 пропавших</text>
         </g>
 
         <g class="rt-node rt-far" onclick="openWorldSub('clues','clue-6')">
-          <circle cx="748" cy="52" r="9" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="2 2"/>
-          <text x="748" y="81" text-anchor="middle" class="rt-lbl">Четыре Башни</text>
-          <text x="748" y="96" text-anchor="middle" class="rt-sub">дальний горизонт</text>
+          <circle cx="830" cy="48" r="9" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="2 2"/>
+          <text x="830" y="79" text-anchor="middle" class="rt-lbl">Четыре Башни</text>
+          <text x="830" y="95" text-anchor="middle" class="rt-sub">дальний горизонт</text>
         </g>
       </svg>
     </div>
@@ -1259,11 +1265,11 @@
           <h3>В прошлой серии за 60 секунд</h3>
         </div>
       </div>
-      <ul class="po-list"><li><span class="po-ic">🔥</span><div><b>Новоселье освобождено полностью:</b> Тихон поднял 20+ селян с факелами, Тиберий пережил «Ночь Урожая» у плотников и привёл подмогу, капитан Стоун и Пол убиты, Марья и Тренд схвачены, семья портных на свободе, вход в храм Абаддона завален, а боги даровали всем <b>благословение (+1 преим. на Удачу)</b>.</div></li>
-<li><span class="po-ic">🔮</span><div><b>Эльза сбросила морок:</b> спустя 3 недели на постоялом дворе «Привал Путника» ведьма сняла талисман молодости, взяла клюку и обет не лгать, остановила в зале прорыв Древних (убив «брата по вере» его же чёрным кинжалом) и честно открыла отряду свою веру после стычки клинками с Варитасом и Арманом.</div></li>
-<li><span class="po-ic">🦁</span><div><b>Ночная мантикора у Скачущего Гаса:</b> вместо «льва» на ферме оказалась крылатая мантикора со скорпионьим хвостом. Все шестеро слаженно забили чудовище (Айрис жгла огнём и отрезвила Гаса, Арман стрелял из лука и сцедил яд, Варитас отрубил хвост) - отряд получил <b>6 золотых</b>.</div></li>
-<li><span class="po-ic">👻</span><div><b>Призрак проклятия на пастбище:</b> пока Арман и Эльза искали разбежавшийся скот, в ледяном холоде явился призрак немощного старика-попрошайки. После 2+1 медяков он обвинил Армана в графской скупости, но плут искренне ответил ему о своём неоплатном долге перед живыми.</div></li>
-<li><span class="po-ic">🗝️</span><div><b>Крючок на 4-ю сессию:</b> утром антиквар <b>Пирам Пик</b> предложил 10+ золотых за вывоз древностей из тысячелетней гробницы (куда уже уехала первая четвёрка всадников), но барменша <b>Кэндис</b> под «спиртоган» выдала Варитасу и Арману, что Пирам общался со всеми <b>6 пропавшими</b>. Герои легли отсыпаться перед походом.</div></li></ul>
+      <ul class="po-list"><li><span class="po-ic">◆</span><div><b>Новоселье освобождено полностью:</b> Тихон поднял 20+ селян с факелами, Тиберий пережил «Ночь Урожая» у плотников и привёл подмогу, капитан Стоун и Пол убиты, Марья и Тренд схвачены, семья портных на свободе, вход в храм Абаддона завален, а боги даровали всем <b>благословение (+1 преим. на Удачу)</b>.</div></li>
+<li><span class="po-ic">◆</span><div><b>Эльза сбросила морок:</b> спустя 3 недели на постоялом дворе «Привал Путника» ведьма сняла талисман молодости, взяла клюку и обет не лгать, остановила в зале прорыв Древних (убив «брата по вере» его же чёрным кинжалом) и честно открыла отряду свою веру после стычки клинками с Варитасом и Арманом.</div></li>
+<li><span class="po-ic">◆</span><div><b>Ночная мантикора у Скачущего Гаса:</b> вместо «льва» на ферме оказалась крылатая мантикора со скорпионьим хвостом. Все шестеро слаженно забили чудовище (Айрис жгла огнём и отрезвила Гаса, Арман стрелял из лука и сцедил яд, Варитас отрубил хвост) - отряд получил <b>6 золотых</b>.</div></li>
+<li><span class="po-ic">◆</span><div><b>Призрак проклятия на пастбище:</b> пока Арман и Эльза искали разбежавшийся скот, в ледяном холоде явился призрак немощного старика-попрошайки. После 2+1 медяков он обвинил Армана в графской скупости, но плут искренне ответил ему о своём неоплатном долге перед живыми.</div></li>
+<li><span class="po-ic">◆</span><div><b>Крючок на 4-ю сессию:</b> утром антиквар <b>Пирам Пик</b> предложил 10+ золотых за вывоз древностей из тысячелетней гробницы (куда уже уехала первая четвёрка всадников), но барменша <b>Кэндис</b> под «спиртоган» выдала Варитасу и Арману, что Пирам общался со всеми <b>6 пропавшими</b>. Герои легли отсыпаться перед походом.</div></li></ul>
     </div>
 
     <div class="bento-2-eq">
