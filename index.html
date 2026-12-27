@@ -83,7 +83,7 @@
     font-size: 14.5px;
     line-height: 1.56;
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
   body::before {
@@ -1110,7 +1110,7 @@
     .bento-2, .bento-2-eq, .growth-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
-    html, body { max-width: 100vw; overflow-x: hidden; }
+    html, body { max-width: 100vw; overflow-x: clip; }
     .topbar-inner { padding: 7px 10px 0; }
     .brand-row { flex-wrap: wrap; align-items: center; gap: 6px; padding-bottom: 6px; }
     .kbd-hint { display: none; }
@@ -1298,15 +1298,185 @@
     border-radius: 4px; background: var(--plum-soft); color: var(--plum); white-space: nowrap;
   }
 
+  /* MOBILE APP SHELL ELEMENTS (HIDDEN ON DESKTOP) */
+  .mobile-bottom-nav { display: none; }
+  .mob-filter-bar { display: none; }
+  .cb-mode-toggle { display: none; }
+  .cb-mobile-list { display: none; }
+  .map-fs-close { display: none; }
+  .map-viewport.map-fullscreen {
+    position: fixed; inset: 0; z-index: 260; border-radius: 0; border: none;
+    background: #1B1511; display: flex; align-items: center; justify-content: center;
+    padding: 54px 8px calc(16px + env(safe-area-inset-bottom)); overflow: auto;
+  }
+  .map-viewport.map-fullscreen .map-fs-close {
+    display: inline-flex; position: fixed; top: 10px; right: 12px; z-index: 270;
+    background: var(--surface); color: var(--text); border: 1.5px solid var(--border);
+    border-radius: 99px; padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.4); font-family: var(--font-ui);
+  }
+  .more-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .more-tile {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+    padding: 13px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); text-decoration: none; cursor: pointer;
+    font-family: var(--font-ui); text-align: left; min-height: 76px;
+  }
+  .more-tile:hover { background: var(--surface-hover); border-color: var(--ochre); }
+  .more-tile b { font-size: 13.5px; font-weight: 700; }
+  .more-tile small { font-size: 11.2px; color: var(--muted); line-height: 1.3; }
+  .fs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fs-chip {
+    min-height: 42px; padding: 8px 14px; border-radius: 99px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    font-size: 13px; font-weight: 600; cursor: pointer; font-family: var(--font-ui);
+  }
+  .fs-chip.active { background: var(--plum); color: #FCF9F3; border-color: var(--plum); }
+  .cb-mcard {
+    display: flex; flex-direction: column; gap: 5px; width: 100%; text-align: left;
+    padding: 11px 12px; border-radius: 8px; border: 1px solid var(--border);
+    border-left: 3.5px solid var(--ochre); background: var(--surface-2); color: var(--text);
+    cursor: pointer; font-family: var(--font-ui);
+  }
+  .cb-mcard.tone-terra { border-left-color: var(--terra); }
+  .cb-mcard.tone-sage { border-left-color: var(--sage); }
+  .cb-mcard.tone-plum { border-left-color: var(--plum); }
+  .cb-mcard.tone-muted { border-left-color: var(--muted); }
+  .cb-mcard-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .cb-mcard-head strong { font-size: 13.8px; color: var(--text); }
+  .cb-mcard-cta { font-size: 11px; font-weight: 700; color: var(--plum); white-space: nowrap; }
+  .cb-mcard-sub { font-size: 11.8px; color: var(--muted); }
+  .cb-mlinks { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+  .cb-mlink {
+    font-size: 11px; line-height: 1.35; padding: 3px 8px; border-radius: 6px;
+    background: var(--surface); border: 1px solid var(--border-soft); color: var(--text-soft);
+  }
+  .cb-mlink.tone-terra b { color: var(--terra); }
+  .cb-mlink.tone-ochre b { color: var(--ochre); }
+  .cb-mlink.tone-sage b { color: var(--sage); }
+  .cb-mlink.tone-plum b { color: var(--plum); }
+
   @media (max-width: 960px) {
     .clocks-grid { grid-template-columns: repeat(2, 1fr); }
   }
-  @media (max-width: 640px) {
+  @media (max-width: 680px) {
+    body { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+    .mob-hide { display: none !important; }
     .clocks-grid { grid-template-columns: 1fr; }
+
+    /* SLIM SINGLE-ROW MOBILE TOPBAR (50px tall!) */
+    .topbar-inner { padding: 6px 12px; }
+    .brand-row { flex-wrap: nowrap; justify-content: space-between; align-items: center; padding-bottom: 0; border-bottom: none; gap: 8px; }
+    .brand h1 { font-size: 16.5px; white-space: nowrap; }
+    .brand-sub, .kbd-hint, .top-lbl { display: none !important; }
+    .top-controls { width: auto; gap: 6px; flex-shrink: 0; }
+    .top-controls .btn { min-height: 38px; min-width: 38px; padding: 6px 10px; justify-content: center; font-size: 12px; }
+    .topbar .nav { display: none !important; }
+
+    /* FIXED 5-TAB BOTTOM NAVIGATION BAR (iOS Safari + Android Chrome safe-area aware) */
+    .mobile-bottom-nav {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 140;
+      background: var(--surface); border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 18px rgba(36, 29, 24, 0.12);
+      padding: 4px 4px max(6px, env(safe-area-inset-bottom));
+    }
+    .mbn-btn {
+      appearance: none; border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; min-height: 48px; padding: 4px 2px; cursor: pointer;
+      font-family: var(--font-ui); font-size: 10.3px; font-weight: 600; border-radius: 8px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .mbn-btn .ic { width: 19px; height: 19px; }
+    .mbn-btn.active { color: var(--wax); background: var(--wax-soft); font-weight: 700; }
+
+    /* SINGLE-ROW HORIZONTAL SCROLL-SNAP SUBTABS (No 3-row brick walls!) */
+    .subtabs {
+      flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity; scrollbar-width: none;
+      width: 100%; padding: 4px; gap: 5px; margin-bottom: 10px;
+    }
+    .subtabs::-webkit-scrollbar { display: none; }
+    .subtabs .btn {
+      flex: 0 0 auto; scroll-snap-align: center;
+      min-height: 38px; padding: 6px 12px; font-size: 12.2px;
+    }
+    .h-scroll-rail {
+      flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; max-width: 100%; padding-bottom: 2px;
+    }
+    .h-scroll-rail::-webkit-scrollbar { display: none; }
+    .h-scroll-rail .btn { flex: 0 0 auto; min-height: 36px; padding: 6px 11px; }
+
+    /* COMPACT MOBILE FILTER BAR + HIDE MULTI-ROW INLINE PILLS */
+    .desktop-pills { display: none !important; }
+    .mob-filter-bar {
+      display: flex; align-items: center; gap: 7px; width: 100%; margin-bottom: 10px;
+    }
+    .mob-filter-bar .search-input { flex: 1 1 auto; min-height: 42px; font-size: 14px; padding: 8px 12px; }
+    .mob-filter-btn {
+      flex: 0 0 auto; min-height: 42px; padding: 8px 13px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 12.6px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-ui); white-space: nowrap;
+    }
+    .mob-filter-btn.has-filter { background: var(--plum); color: #FCF9F3; border-color: var(--plum); }
+    .mob-filter-count { font-size: 11.5px; color: var(--muted); white-space: nowrap; margin-left: auto; }
+
+    /* NATIVE BOTTOM SHEETS FOR ALL MODALS */
+    .modal-backdrop { align-items: flex-end; padding: 0; }
+    .modal-box {
+      max-width: 100%; width: 100%; max-height: 86dvh;
+      border-radius: 18px 18px 0 0; border-left: none; border-right: none; border-bottom: none;
+      padding-bottom: env(safe-area-inset-bottom);
+      animation: sheetSlideUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-box::before {
+      content: ""; display: block; width: 38px; height: 4px; border-radius: 99px;
+      background: var(--border); margin: 8px auto 2px; flex-shrink: 0;
+    }
+    .modal-head { padding: 8px 16px 11px; background: var(--surface); }
+    .modal-close { min-width: 38px; min-height: 38px; display: inline-flex; align-items: center; justify-content: center; }
+    .modal-foot .btn { min-height: 42px; padding: 8px 14px; font-size: 13px; }
+    @keyframes sheetSlideUp {
+      from { transform: translateY(36px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* MAP & CONSPIRACY BOARD MOBILE ERGONOMICS */
     .map-stage.is-zoomed { transform: scale(1.82); }
     .map-stage.is-zoomed .map-pin { transform: translate(-50%, -50%) scale(0.58); }
     .map-pin .mp-lbl { display: none; }
     .map-pin.active .mp-lbl { display: block; font-size: 10.5px; }
+    .cb-mode-toggle { display: flex !important; }
+    .cb-card.mode-list .cb-mobile-list { display: flex; flex-direction: column; gap: 8px; }
+    .cb-card.mode-list .cb-scroll { display: none; }
+    .cb-card.mode-svg .cb-mobile-list { display: none; }
+    .cb-card.mode-svg .cb-scroll { display: block; }
+
+    /* KILL COUNT TABLE -> STACKED MOBILE CARDS (ZERO HORIZONTAL SCROLL!) */
+    .kc-table thead { display: none; }
+    .kc-table, .kc-table tbody, .kc-table tr, .kc-table td { display: block; width: 100%; }
+    .kc-table tr {
+      position: relative; background: var(--surface-2); border: 1px solid var(--border-soft);
+      border-radius: 8px; padding: 10px 12px; margin-bottom: 8px;
+    }
+    .kc-table td { padding: 2px 0; border: none; font-size: 12.4px; }
+    .kc-table td.kc-foe { padding-right: 48px; font-size: 13.4px; margin-bottom: 4px; }
+    .kc-table td.kc-num {
+      position: absolute; top: 9px; right: 10px; width: auto;
+      background: var(--wax-soft); color: var(--wax) !important;
+      padding: 2px 8px; border-radius: 6px; font-size: 12px;
+    }
+    .kc-table td.kc-ep { margin-bottom: 4px; }
+    .kc-table td.kc-heroes::before { content: "Герои: "; font-weight: 700; color: var(--text); }
+    .kc-table td.kc-res::before { content: "Итог: "; font-weight: 700; color: var(--text); }
+
+    /* GENEROUS TOUCH TARGETS */
+    .ch-jump-chip, .mention-chip { min-height: 34px; padding: 5px 10px; font-size: 11.8px; }
+    .chapter-summary { min-height: 54px; }
+    .po-cover .pill-group .btn { min-height: 40px; padding: 7px 12px; font-size: 12.6px; }
   }
 
 </style>
@@ -1322,9 +1492,9 @@
         <span class="brand-sub">Тень Странного Волшебника · Сессии 1-3 · Чекпоинты: Новоселье → «Привал Путника»</span>
       </div>
       <div class="top-controls">
-        <button type="button" class="btn" onclick="openGlobalSearch()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"/></svg> Поиск <span class="kbd-hint">Ctrl+K</span></button>
-        <a class="btn btn-link" href="chronicle.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> PDF</a>
-        <button type="button" class="btn" id="themeBtn" onclick="toggleTheme()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> При свече</button>
+        <button type="button" class="btn" onclick="openGlobalSearch()" aria-label="Поиск по хронике"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"/></svg> <span class="top-lbl">Поиск</span> <span class="kbd-hint">Ctrl+K</span></button>
+        <a class="btn btn-link" href="chronicle.pdf" target="_blank" rel="noopener" aria-label="Открыть PDF"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> PDF</a>
+        <button type="button" class="btn" id="themeBtn" onclick="toggleTheme()" aria-label="Переключить тему"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> <span class="top-lbl">При свече</span></button>
       </div>
     </div>
     <nav class="nav" role="tablist">
@@ -1777,7 +1947,11 @@
     </div>
 
     <div id="story-sub-tl" class="sub-pane active">
-      <div class="toolbar">
+      <div class="mob-filter-bar">
+        <button type="button" class="mob-filter-btn" id="mobTlFilterBtn" onclick="openFilterSheet('tl')">Фильтры</button>
+        <span class="mob-filter-count" id="mobTlCount">17 из 17</span>
+      </div>
+      <div class="toolbar desktop-pills">
         <div class="pill-group" id="tlFilters">
           <button class="btn active" data-f="all" onclick="filterTimeline('all', this)">Все вехи</button>
           <button class="btn" data-f="cp:novoselye" onclick="filterTimeline('cp:novoselye', this)">📍 Новоселье</button>
@@ -6354,8 +6528,13 @@
     </div>
 
     <div id="world-sub-npcs" class="sub-pane">
-      <div class="toolbar">
-        <div class="pill-group">
+      <div class="mob-filter-bar">
+        <input type="search" class="search-input" placeholder="Поиск NPC..." oninput="syncNpcSearchMob(this.value)">
+        <button type="button" class="mob-filter-btn" id="mobNpcFilterBtn" onclick="openFilterSheet('npcs')">Фильтры</button>
+        <span class="mob-filter-count" id="mobNpcCount">19 из 19</span>
+      </div>
+      <div class="toolbar desktop-pills">
+        <div class="pill-group" id="npcDesktopPills">
           <input type="search" id="npcSearch" class="search-input" placeholder="Поиск NPC по имени или роли..." oninput="applyNpcFilters()">
           <button class="btn active" onclick="filterNpcs('all', this)">Все</button>
           <button class="btn" onclick="filterNpcs('cp:novoselye', this)">📍 Новоселье</button>
@@ -6637,8 +6816,12 @@
     </div>
 
     <div id="world-sub-clues" class="sub-pane">
-      <div class="toolbar">
-        <div class="pill-group">
+      <div class="mob-filter-bar">
+        <button type="button" class="mob-filter-btn" id="mobClueFilterBtn" onclick="openFilterSheet('clues')">Фильтры</button>
+        <span class="mob-filter-count" id="mobClueCount">8 из 8</span>
+      </div>
+      <div class="toolbar desktop-pills">
+        <div class="pill-group" id="clueDesktopPills">
           <button class="btn active" onclick="filterClues('all', this)">Все</button>
           <button class="btn" onclick="filterClues('open', this)">Открытые</button>
           <button class="btn" onclick="filterClues('partial', this)">В процессе / хвосты</button>
@@ -6742,21 +6925,23 @@
     <div id="world-sub-map" class="sub-pane">
       
     <div class="card map-card">
-      <div class="toolbar" style="margin-bottom:10px;">
-        <div class="pill-group">
-          <button type="button" class="btn btn-xs active" onclick="filterMapPins('all', this)">Все метки (7)</button>
+      <div class="toolbar map-toolbar" style="margin-bottom:10px;">
+        <div class="pill-group h-scroll-rail">
+          <button type="button" class="btn btn-xs active" onclick="filterMapPins('all', this)">Все (7)</button>
           <button type="button" class="btn btn-xs" onclick="filterMapPins('done', this)">Пройдено</button>
-          <button type="button" class="btn btn-xs" onclick="filterMapPins('active', this)">Сейчас здесь</button>
+          <button type="button" class="btn btn-xs" onclick="filterMapPins('active', this)">Сейчас</button>
           <button type="button" class="btn btn-xs" onclick="filterMapPins('target', this)">Цели S4+</button>
           <button type="button" class="btn btn-xs" onclick="filterMapPins('landmark', this)">Ориентиры</button>
         </div>
-        <div class="pill-group">
-          <button type="button" class="btn btn-xs active" id="mapZoomRegionBtn" onclick="setMapZoom(true)">Приблизить регион кампании</button>
+        <div class="pill-group h-scroll-rail">
+          <button type="button" class="btn btn-xs active" id="mapZoomRegionBtn" onclick="setMapZoom(true)">Наш регион</button>
           <button type="button" class="btn btn-xs" id="mapZoomFullBtn" onclick="setMapZoom(false)">Весь континент</button>
+          <button type="button" class="btn btn-xs" id="mapFsBtn" onclick="toggleMapFullscreen()">⛶ На весь экран</button>
         </div>
       </div>
 
       <div class="map-viewport" id="mapViewport">
+        <button type="button" class="map-fs-close" onclick="toggleMapFullscreen()" aria-label="Закрыть полноэкранную карту">✕ Закрыть карту</button>
         <div class="map-stage is-zoomed" id="mapStage">
           <img src="borderlands-map.webp" alt="Карта Приграничья (Тень Странного Волшебника)" class="map-img" loading="lazy">
           <svg class="map-route-svg" viewBox="0 0 1000 714.4" preserveAspectRatio="none" aria-hidden="true">
@@ -6811,8 +6996,8 @@
         </div>
       </div>
 
-      <div class="map-quick-row">
-        <span class="card-meta" style="margin-right:4px;">Быстрый выбор точки:</span>
+      <div class="map-quick-row h-scroll-rail">
+        <span class="card-meta mob-hide" style="margin-right:4px;">Точка:</span>
         
         <button type="button" class="btn btn-xs map-quick-btn" data-pin="pin_novoselye" onclick="selectMapPin('pin_novoselye')">Новоселье</button>
         
@@ -6837,13 +7022,17 @@
 
     <div id="world-sub-board" class="sub-pane">
       
-    <div class="card">
+    <div class="card cb-card mode-list" id="boardCard">
       <div class="toolbar" style="margin-bottom:10px;">
-        <div class="pill-group">
-          <button type="button" class="btn btn-xs active" id="cbBtnPrival" onclick="switchBoard('prival')">Паутина «Привала Путника» (S4)</button>
-          <button type="button" class="btn btn-xs" id="cbBtnNovoselye" onclick="switchBoard('novoselye')">Заговор Новоселья (S1-S3)</button>
+        <div class="pill-group h-scroll-rail">
+          <button type="button" class="btn btn-xs active" id="cbBtnPrival" onclick="switchBoard('prival')">Паутина Привала (S4)</button>
+          <button type="button" class="btn btn-xs" id="cbBtnNovoselye" onclick="switchBoard('novoselye')">Заговор Новоселья</button>
         </div>
-        <div class="cb-legend">
+        <div class="pill-group cb-mode-toggle">
+          <button type="button" class="btn btn-xs active" id="cbModeList" onclick="setBoardMode('list')">Список связей</button>
+          <button type="button" class="btn btn-xs" id="cbModeSvg" onclick="setBoardMode('svg')">Схема SVG</button>
+        </div>
+        <div class="cb-legend mob-hide">
           <span><i style="background:var(--terra)"></i>Заговор / угроза</span>
           <span><i style="background:var(--ochre)"></i>Сделка / улика</span>
           <span><i style="background:var(--sage)"></i>Союзники</span>
@@ -6856,6 +7045,97 @@
         <strong>Паутина «Привала Путника» (актуально на S4)</strong>
         <span class="card-meta">Все нити 3-й сессии сходятся на антикваре Пираме Пике и тысячелетней гробнице. Нажмите на любую карточку, чтобы открыть досье.</span>
       </div>
+      <div class="cb-mobile-list">
+        <button type="button" class="cb-mcard tone-terra" onclick="openEntity('npc','npc_piram',event)">
+          <div class="cb-mcard-head">
+            <strong>Пирам Пик</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">Антиквар · главный подозреваемый</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-terra"><b>общался со всеми 6</b> → Джонни и Филомена</span><span class="cb-mlink tone-terra"><b>отправил 4 всадников</b> → Гробница и 4 всадника</span><span class="cb-mlink tone-ochre"><b>заметила связь</b> → Кэндис</span><span class="cb-mlink tone-ochre"><b>вёл допрос</b> → Варитас</span><span class="cb-mlink tone-ochre"><b>подстраховал торг</b> → Арман де Вейр</span></div>
+        </button>
+        
+        <button type="button" class="cb-mcard tone-plum" onclick="openEntity('npc','npc_missing',event)">
+          <div class="cb-mcard-head">
+            <strong>Джонни и Филомена</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">6 пропавших · вещи на месте</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-terra"><b>общался со всеми 6</b> → Пирам Пик</span><span class="cb-mlink tone-ochre"><b>заказ 3 зол.</b> → Орлин и Марио</span></div>
+        </button>
+        
+        <button type="button" class="cb-mcard tone-terra" onclick="openWorldSub('clues','clue-3')">
+          <div class="cb-mcard-head">
+            <strong>Гробница и 4 всадника</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">Уехали первыми · 10+ зол.</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-terra"><b>отправил 4 всадников</b> → Пирам Пик</span></div>
+        </button>
+        
+        <button type="button" class="cb-mcard tone-sage" onclick="openEntity('npc','npc_candice',event)">
+          <div class="cb-mcard-head">
+            <strong>Кэндис</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">Сдала Пирама за «спиртоган»</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-ochre"><b>заметила связь</b> → Пирам Пик</span><span class="cb-mlink tone-sage"><b>благодарна за зал</b> → «Брат по вере» ✕</span></div>
+        </button>
+        
+        <button type="button" class="cb-mcard tone-sage" onclick="openEntity('npc','npc_orlin_mario',event)">
+          <div class="cb-mcard-head">
+            <strong>Орлин и Марио</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">3 зол. за поиск · курьер Армана</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-ochre"><b>заказ 3 зол.</b> → Джонни и Филомена</span><span class="cb-mlink tone-plum"><b>тайное письмо</b> → Арман де Вейр</span></div>
+        </button>
+        
+        <button type="button" class="cb-mcard tone-muted" onclick="openEntity('npc','npc_brother',event)">
+          <div class="cb-mcard-head">
+            <strong>«Брат по вере» ✕</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">Погиб · остановлен прорыв</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-sage"><b>благодарна за зал</b> → Кэндис</span><span class="cb-mlink tone-plum"><b>кинжал · Удача 15</b> → Эльза</span></div>
+        </button>
+        
+        <button type="button" class="cb-mcard tone-plum" onclick="openEntity('hero','Эльза',event)">
+          <div class="cb-mcard-head">
+            <strong>Эльза</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">Без морока · обет правды</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-plum"><b>кинжал · Удача 15</b> → «Брат по вере» ✕</span><span class="cb-mlink tone-plum"><b>стычка за веру</b> → Варитас</span></div>
+        </button>
+        
+        <button type="button" class="cb-mcard tone-ochre" onclick="openEntity('hero','Варитас',event)">
+          <div class="cb-mcard-head">
+            <strong>Варитас</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">Взял след · спор с Эльзой</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-plum"><b>стычка за веру</b> → Эльза</span><span class="cb-mlink tone-ochre"><b>вёл допрос</b> → Пирам Пик</span><span class="cb-mlink tone-sage"><b>мантикора</b> → Скачущий Гас</span></div>
+        </button>
+        
+        <button type="button" class="cb-mcard tone-ochre" onclick="openEntity('hero','Арман',event)">
+          <div class="cb-mcard-head">
+            <strong>Арман де Вейр</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">Письмо в 4 Башни · долг графа</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-ochre"><b>подстраховал торг</b> → Пирам Пик</span><span class="cb-mlink tone-plum"><b>тайное письмо</b> → Орлин и Марио</span></div>
+        </button>
+        
+        <button type="button" class="cb-mcard tone-sage" onclick="openEntity('npc','npc_gus',event)">
+          <div class="cb-mcard-head">
+            <strong>Скачущий Гас</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">6 зол. за мантикору (закрыто)</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-sage"><b>мантикора</b> → Варитас</span></div>
+        </button>
+        </div>
       <div class="cb-scroll">
         <svg class="cb-svg" viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg">
           <path d="M 480 235 Q 498.0 149.5 480 64" fill="none" stroke="var(--terra)" stroke-width="2" stroke-opacity="0.78" stroke-dasharray="6 4"/><rect x="424.4" y="140.5" width="129.2" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="489.0" y="152.7" text-anchor="middle" class="cb-edge-lbl" fill="var(--terra)">общался со всеми 6</text><path d="M 480 235 Q 642.6 170.2 815 140" fill="none" stroke="var(--terra)" stroke-width="2" stroke-opacity="0.78"/><rect x="574.0" y="169.8" width="142.0" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="645.0" y="182.0" text-anchor="middle" class="cb-edge-lbl" fill="var(--terra)">отправил 4 всадников</text><path d="M 165 205 Q 320.8 237.9 480 235" fill="none" stroke="var(--ochre)" stroke-width="2" stroke-opacity="0.78" stroke-dasharray="6 4"/><rect x="269.8" y="220.0" width="103.6" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="321.6" y="232.2" text-anchor="middle" class="cb-edge-lbl" fill="var(--ochre)">заметила связь</text><path d="M 165 78 Q 321.7 53.0 480 64" fill="none" stroke="var(--ochre)" stroke-width="2" stroke-opacity="0.78"/><rect x="276.7" y="53.0" width="90.8" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="322.1" y="65.2" text-anchor="middle" class="cb-edge-lbl" fill="var(--ochre)">заказ 3 зол.</text><path d="M 165 205 Q 147.0 280.0 165 355" fill="none" stroke="var(--sage)" stroke-width="2" stroke-opacity="0.78"/><rect x="94.6" y="271.0" width="122.8" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="156.0" y="283.2" text-anchor="middle" class="cb-edge-lbl" fill="var(--sage)">благодарна за зал</text><path d="M 420 415 Q 288.4 402.5 165 355" fill="none" stroke="var(--plum)" stroke-width="2" stroke-opacity="0.78"/><rect x="229.0" y="384.8" width="122.8" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="290.4" y="397.0" text-anchor="middle" class="cb-edge-lbl" fill="var(--plum)">кинжал · Удача 15</text><path d="M 420 415 Q 536.6 422.9 650 395" fill="none" stroke="var(--plum)" stroke-width="2" stroke-opacity="0.78" stroke-dasharray="6 4"/><rect x="484.0" y="405.0" width="103.6" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="535.8" y="417.2" text-anchor="middle" class="cb-edge-lbl" fill="var(--plum)">стычка за веру</text><path d="M 650 395 Q 552.7 328.1 480 235" fill="none" stroke="var(--ochre)" stroke-width="2" stroke-opacity="0.78"/><rect x="519.8" y="312.6" width="78.0" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="558.8" y="324.8" text-anchor="middle" class="cb-edge-lbl" fill="var(--ochre)">вёл допрос</text><path d="M 815 295 Q 650.7 247.3 480 235" fill="none" stroke="var(--ochre)" stroke-width="2" stroke-opacity="0.78"/><rect x="587.7" y="247.1" width="122.8" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="649.1" y="259.3" text-anchor="middle" class="cb-edge-lbl" fill="var(--ochre)">подстраховал торг</text><path d="M 815 295 Q 484.3 203.6 165 78" fill="none" stroke="var(--plum)" stroke-width="2" stroke-opacity="0.78" stroke-dasharray="6 4"/><rect x="438.6" y="186.0" width="97.2" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="487.2" y="198.2" text-anchor="middle" class="cb-edge-lbl" fill="var(--plum)">тайное письмо</text><path d="M 650 395 Q 729.8 425.3 815 420" fill="none" stroke="var(--sage)" stroke-width="2" stroke-opacity="0.78"/><rect x="695.4" y="407.4" width="71.6" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="731.2" y="419.6" text-anchor="middle" class="cb-edge-lbl" fill="var(--sage)">мантикора</text>
@@ -6949,6 +7229,97 @@
         <strong>Заговор Новоселья (дело закрыто в S1-S3)</strong>
         <span class="card-meta">Полная схема разгромленного культа Абаддона: от первых детских слухов Роланда и жилетки с аконитом до ночного бунта с факелами.</span>
       </div>
+      <div class="cb-mobile-list">
+        <button type="button" class="cb-mcard tone-terra" onclick="openWorldSub('clues','clue-0')">
+          <div class="cb-mcard-head">
+            <strong>Культ Абаддона ✕</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">Разгромлен · храм завален</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-terra"><b>снабжал ядом</b> → Старший Пол ✕</span><span class="cb-mlink tone-terra"><b>сдала всех 5</b> → Сестра Агнесса ✕</span><span class="cb-mlink tone-terra"><b>держал стражу</b> → Капитан Стоун ✕</span><span class="cb-mlink tone-terra"><b>прикрытие</b> → Марья (схвачена)</span><span class="cb-mlink tone-terra"><b>исполнитель</b> → Тренд (схвачен)</span></div>
+        </button>
+        
+        <button type="button" class="cb-mcard tone-terra" onclick="openEntity('npc','npc_paul',event)">
+          <div class="cb-mcard-head">
+            <strong>Старший Пол ✕</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">Погиб · жилетка с аконитом</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-terra"><b>снабжал ядом</b> → Культ Абаддона ✕</span><span class="cb-mlink tone-terra"><b>приговор к казни</b> → Семья портных</span><span class="cb-mlink tone-plum"><b>оговорка S1</b> → Таттл и Роланд</span></div>
+        </button>
+        
+        <button type="button" class="cb-mcard tone-terra" onclick="openEntity('npc','npc_agnes',event)">
+          <div class="cb-mcard-head">
+            <strong>Сестра Агнесса ✕</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">Погибла · травила Ангуса</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-terra"><b>сдала всех 5</b> → Культ Абаддона ✕</span><span class="cb-mlink tone-terra"><b>аконит</b> → Сэр Ангус</span></div>
+        </button>
+        
+        <button type="button" class="cb-mcard tone-terra" onclick="openEntity('npc','npc_stone',event)">
+          <div class="cb-mcard-head">
+            <strong>Капитан Стоун ✕</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">Погиб · прикрывал дом</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-terra"><b>держал стражу</b> → Культ Абаддона ✕</span><span class="cb-mlink tone-ochre"><b>выманила Эльза</b> → Марья (схвачена)</span></div>
+        </button>
+        
+        <button type="button" class="cb-mcard tone-ochre" onclick="openEntity('npc','npc_marya',event)">
+          <div class="cb-mcard-head">
+            <strong>Марья (схвачена)</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">Выдала имя Абаддона</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-terra"><b>прикрытие</b> → Культ Абаддона ✕</span><span class="cb-mlink tone-ochre"><b>выманила Эльза</b> → Капитан Стоун ✕</span></div>
+        </button>
+        
+        <button type="button" class="cb-mcard tone-ochre" onclick="openEntity('npc','npc_trend',event)">
+          <div class="cb-mcard-head">
+            <strong>Тренд (схвачен)</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">Топорик · полено Мартина</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-terra"><b>исполнитель</b> → Культ Абаддона ✕</span><span class="cb-mlink tone-sage"><b>вырубил Мартин</b> → Элизи, Мартин, Джеральд</span></div>
+        </button>
+        
+        <button type="button" class="cb-mcard tone-sage" onclick="openEntity('npc','npc_angus',event)">
+          <div class="cb-mcard-head">
+            <strong>Сэр Ангус</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">Спасён · выздоравливает</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-terra"><b>аконит</b> → Сестра Агнесса ✕</span></div>
+        </button>
+        
+        <button type="button" class="cb-mcard tone-sage" onclick="openEntity('npc','npc_fjord',event)">
+          <div class="cb-mcard-head">
+            <strong>Семья портных</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">На свободе · ход в погребе</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-terra"><b>приговор к казни</b> → Старший Пол ✕</span></div>
+        </button>
+        
+        <button type="button" class="cb-mcard tone-sage" onclick="openEntity('npc','npc_elizi_martin',event)">
+          <div class="cb-mcard-head">
+            <strong>Элизи, Мартин, Джеральд</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">Подняли бунт с факелами</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-sage"><b>вырубил Мартин</b> → Тренд (схвачен)</span></div>
+        </button>
+        
+        <button type="button" class="cb-mcard tone-plum" onclick="openEntity('npc','npc_tuttle',event)">
+          <div class="cb-mcard-head">
+            <strong>Таттл и Роланд</strong>
+            <span class="cb-mcard-cta">Досье →</span>
+          </div>
+          <div class="cb-mcard-sub">Первые улики 1-й сессии</div>
+          <div class="cb-mlinks"><span class="cb-mlink tone-plum"><b>оговорка S1</b> → Старший Пол ✕</span></div>
+        </button>
+        </div>
       <div class="cb-scroll">
         <svg class="cb-svg" viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg">
           <path d="M 480 238 Q 384.4 158.6 270 110" fill="none" stroke="var(--terra)" stroke-width="2" stroke-opacity="0.78"/><rect x="334.3" y="157.3" width="90.8" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="379.7" y="169.5" text-anchor="middle" class="cb-edge-lbl" fill="var(--terra)">снабжал ядом</text><path d="M 480 238 Q 575.6 158.6 690 110" fill="none" stroke="var(--terra)" stroke-width="2" stroke-opacity="0.78"/><rect x="534.9" y="157.3" width="90.8" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="580.3" y="169.5" text-anchor="middle" class="cb-edge-lbl" fill="var(--terra)">сдала всех 5</text><path d="M 480 238 Q 623.9 264.5 770 255" fill="none" stroke="var(--terra)" stroke-width="2" stroke-opacity="0.78"/><rect x="575.9" y="246.5" width="97.2" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="624.5" y="258.7" text-anchor="middle" class="cb-edge-lbl" fill="var(--terra)">держал стражу</text><path d="M 480 238 Q 586.2 299.9 670 390" fill="none" stroke="var(--terra)" stroke-width="2" stroke-opacity="0.78"/><rect x="544.8" y="298.0" width="71.6" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="580.6" y="310.2" text-anchor="middle" class="cb-edge-lbl" fill="var(--terra)">прикрытие</text><path d="M 480 238 Q 374.0 297.3 290 385" fill="none" stroke="var(--terra)" stroke-width="2" stroke-opacity="0.78"/><rect x="337.3" y="295.4" width="84.4" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="379.5" y="307.6" text-anchor="middle" class="cb-edge-lbl" fill="var(--terra)">исполнитель</text><path d="M 690 110 Q 580.4 99.9 480 55" fill="none" stroke="var(--terra)" stroke-width="2" stroke-opacity="0.78" stroke-dasharray="6 4"/><rect x="551.7" y="82.2" width="62.0" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="582.7" y="94.4" text-anchor="middle" class="cb-edge-lbl" fill="var(--terra)">аконит</text><path d="M 270 110 Q 181.0 160.1 115 238" fill="none" stroke="var(--terra)" stroke-width="2" stroke-opacity="0.78" stroke-dasharray="6 4"/><rect x="128.6" y="158.1" width="116.4" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="186.8" y="170.3" text-anchor="middle" class="cb-edge-lbl" fill="var(--terra)">приговор к казни</text><path d="M 125 415 Q 204.3 382.3 290 385" fill="none" stroke="var(--sage)" stroke-width="2" stroke-opacity="0.78"/><rect x="154.1" y="382.1" width="103.6" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="205.9" y="394.3" text-anchor="middle" class="cb-edge-lbl" fill="var(--sage)">вырубил Мартин</text><path d="M 480 425 Q 390.0 257.5 270 110" fill="none" stroke="var(--plum)" stroke-width="2" stroke-opacity="0.78" stroke-dasharray="6 4"/><rect x="340.3" y="253.5" width="84.4" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="382.5" y="265.7" text-anchor="middle" class="cb-edge-lbl" fill="var(--plum)">оговорка S1</text><path d="M 770 255 Q 734.5 333.2 670 390" fill="none" stroke="var(--ochre)" stroke-width="2" stroke-opacity="0.78" stroke-dasharray="6 4"/><rect x="675.4" y="318.9" width="103.6" height="18" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/><text x="727.2" y="331.1" text-anchor="middle" class="cb-edge-lbl" fill="var(--ochre)">выманила Эльза</text>
@@ -7199,8 +7570,13 @@
     </div>
 
     <div id="quotes-sub-list" class="sub-pane active">
-      <div class="toolbar">
-        <div class="pill-group">
+      <div class="mob-filter-bar">
+        <button type="button" class="mob-filter-btn" id="mobQuoteFilterBtn" onclick="openFilterSheet('quotes')">Фильтры</button>
+        <button type="button" class="mob-filter-btn" onclick="randomQuote()">🎲 Случайный</button>
+        <span class="mob-filter-count" id="mobQuoteCount">25 из 25</span>
+      </div>
+      <div class="toolbar desktop-pills">
+        <div class="pill-group" id="quoteDesktopPills">
           <button class="btn active" onclick="filterQuotes('all', this)">Все</button>
           <button class="btn" onclick="filterQuotes('s3', this)">Сессия 3</button>
           <button class="btn" onclick="filterQuotes('s2', this)">Сессия 2</button>
@@ -7773,75 +8149,75 @@
           </thead>
           <tbody>
         <tr>
-          <td><b>Гигантские крысы (стая у дома Джонсона)</b></td>
-          <td class="kc-num">7</td>
-          <td><span class="kc-sess">S1 · Гл. 6</span></td>
-          <td>Тихон, Эльза, Арман, Тиберий</td>
-          <td>Уничтожены</td>
+          <td class="kc-foe" data-lbl="Противник"><b>Гигантские крысы (стая у дома Джонсона)</b></td>
+          <td class="kc-num" data-lbl="Кол-во">7</td>
+          <td class="kc-ep" data-lbl="Эпизод"><span class="kc-sess">S1 · Гл. 6</span></td>
+          <td class="kc-heroes" data-lbl="Кто отличился">Тихон, Эльза, Арман, Тиберий</td>
+          <td class="kc-res" data-lbl="Итог">Уничтожены</td>
         </tr>
         
         <tr>
-          <td><b>Гигантские крысы и личинки (подземное логово)</b></td>
-          <td class="kc-num">10+</td>
-          <td><span class="kc-sess">S2 · Гл. 7</span></td>
-          <td>Айрис (масло и огонь), Тиберий, Варитас</td>
-          <td>Сожжены и добиты</td>
+          <td class="kc-foe" data-lbl="Противник"><b>Гигантские крысы и личинки (подземное логово)</b></td>
+          <td class="kc-num" data-lbl="Кол-во">10+</td>
+          <td class="kc-ep" data-lbl="Эпизод"><span class="kc-sess">S2 · Гл. 7</span></td>
+          <td class="kc-heroes" data-lbl="Кто отличился">Айрис (масло и огонь), Тиберий, Варитас</td>
+          <td class="kc-res" data-lbl="Итог">Сожжены и добиты</td>
         </tr>
         
         <tr>
-          <td><b>Мать-крыса (босс подземелья)</b></td>
-          <td class="kc-num">1</td>
-          <td><span class="kc-sess">S2 · Гл. 7</span></td>
-          <td>Айрис (крит 16 урона), Арман, Эльза</td>
-          <td>Повержена</td>
+          <td class="kc-foe" data-lbl="Противник"><b>Мать-крыса (босс подземелья)</b></td>
+          <td class="kc-num" data-lbl="Кол-во">1</td>
+          <td class="kc-ep" data-lbl="Эпизод"><span class="kc-sess">S2 · Гл. 7</span></td>
+          <td class="kc-heroes" data-lbl="Кто отличился">Айрис (крит 16 урона), Арман, Эльза</td>
+          <td class="kc-res" data-lbl="Итог">Повержена</td>
         </tr>
         
         <tr>
-          <td><b>Сестра Агнесса (культ Абаддона)</b></td>
-          <td class="kc-num">1</td>
-          <td><span class="kc-sess">S2 · Гл. 10-11</span></td>
-          <td>Эльза (сковорода), Арман (яд)</td>
-          <td>Разоблачена и казнена</td>
+          <td class="kc-foe" data-lbl="Противник"><b>Сестра Агнесса (культ Абаддона)</b></td>
+          <td class="kc-num" data-lbl="Кол-во">1</td>
+          <td class="kc-ep" data-lbl="Эпизод"><span class="kc-sess">S2 · Гл. 10-11</span></td>
+          <td class="kc-heroes" data-lbl="Кто отличился">Эльза (сковорода), Арман (яд)</td>
+          <td class="kc-res" data-lbl="Итог">Разоблачена и казнена</td>
         </tr>
         
         <tr>
-          <td><b>Капитан Стоун (культ Абаддона)</b></td>
-          <td class="kc-num">1</td>
-          <td><span class="kc-sess">S3 · Гл. 3</span></td>
-          <td>Эльза (проклятие + меч), Варитас</td>
-          <td>Убит у избы</td>
+          <td class="kc-foe" data-lbl="Противник"><b>Капитан Стоун (культ Абаддона)</b></td>
+          <td class="kc-num" data-lbl="Кол-во">1</td>
+          <td class="kc-ep" data-lbl="Эпизод"><span class="kc-sess">S3 · Гл. 3</span></td>
+          <td class="kc-heroes" data-lbl="Кто отличился">Эльза (проклятие + меч), Варитас</td>
+          <td class="kc-res" data-lbl="Итог">Убит у избы</td>
         </tr>
         
         <tr>
-          <td><b>Старший Пол (лидер культа в Новоселье)</b></td>
-          <td class="kc-num">1</td>
-          <td><span class="kc-sess">S3 · Гл. 5</span></td>
-          <td>Арман (короткий лук, 16 против 8)</td>
-          <td>Застрелен при побеге</td>
+          <td class="kc-foe" data-lbl="Противник"><b>Старший Пол (лидер культа в Новоселье)</b></td>
+          <td class="kc-num" data-lbl="Кол-во">1</td>
+          <td class="kc-ep" data-lbl="Эпизод"><span class="kc-sess">S3 · Гл. 5</span></td>
+          <td class="kc-heroes" data-lbl="Кто отличился">Арман (короткий лук, 16 против 8)</td>
+          <td class="kc-res" data-lbl="Итог">Застрелен при побеге</td>
         </tr>
         
         <tr>
-          <td><b>Марья и Тренд (культисты Абаддона)</b></td>
-          <td class="kc-num">2</td>
-          <td><span class="kc-sess">S3 · Гл. 3-4</span></td>
-          <td>Эльза, Варитас, Тихон + Мартин</td>
-          <td>Схвачены живыми</td>
+          <td class="kc-foe" data-lbl="Противник"><b>Марья и Тренд (культисты Абаддона)</b></td>
+          <td class="kc-num" data-lbl="Кол-во">2</td>
+          <td class="kc-ep" data-lbl="Эпизод"><span class="kc-sess">S3 · Гл. 3-4</span></td>
+          <td class="kc-heroes" data-lbl="Кто отличился">Эльза, Варитас, Тихон + Мартин</td>
+          <td class="kc-res" data-lbl="Итог">Схвачены живыми</td>
         </tr>
         
         <tr>
-          <td><b>«Брат по вере» (сосуд Древних в таверне)</b></td>
-          <td class="kc-num">1</td>
-          <td><span class="kc-sess">S3 · Гл. 7</span></td>
-          <td>Эльза (чёрный кинжал, Удача 15)</td>
-          <td>Остановлен прорыв</td>
+          <td class="kc-foe" data-lbl="Противник"><b>«Брат по вере» (сосуд Древних в таверне)</b></td>
+          <td class="kc-num" data-lbl="Кол-во">1</td>
+          <td class="kc-ep" data-lbl="Эпизод"><span class="kc-sess">S3 · Гл. 7</span></td>
+          <td class="kc-heroes" data-lbl="Кто отличился">Эльза (чёрный кинжал, Удача 15)</td>
+          <td class="kc-res" data-lbl="Итог">Остановлен прорыв</td>
         </tr>
         
         <tr>
-          <td><b>Крылатая мантикора (босс на ферме Гаса)</b></td>
-          <td class="kc-num">1</td>
-          <td><span class="kc-sess">S3 · Гл. 9</span></td>
-          <td>Весь отряд (все 6 героев)</td>
-          <td>Убита · 6 зол. + яд + хвост</td>
+          <td class="kc-foe" data-lbl="Противник"><b>Крылатая мантикора (босс на ферме Гаса)</b></td>
+          <td class="kc-num" data-lbl="Кол-во">1</td>
+          <td class="kc-ep" data-lbl="Эпизод"><span class="kc-sess">S3 · Гл. 9</span></td>
+          <td class="kc-heroes" data-lbl="Кто отличился">Весь отряд (все 6 героев)</td>
+          <td class="kc-res" data-lbl="Итог">Убита · 6 зол. + яд + хвост</td>
         </tr>
         </tbody>
         </table>
@@ -7945,6 +8321,76 @@
   </footer>
 </main>
 
+<!-- FIXED 5-TAB MOBILE BOTTOM NAVIGATION -->
+<nav class="mobile-bottom-nav" aria-label="Мобильная навигация">
+  <button type="button" class="mbn-btn active" data-mtab="home" onclick="openTab('home')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Старт</span></button>
+  <button type="button" class="mbn-btn" data-mtab="story" onclick="openTab('story')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Хроника</span></button>
+  <button type="button" class="mbn-btn" data-mtab="world" onclick="openTab('world')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Мир</span></button>
+  <button type="button" class="mbn-btn" data-mtab="quotes" onclick="openTab('quotes')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg><span>Слава</span></button>
+  <button type="button" class="mbn-btn" data-mtab="more" onclick="openMoreSheet()">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
+    <span>Ещё</span>
+  </button>
+</nav>
+
+<!-- MOBILE "MORE" BOTTOM SHEET -->
+<div class="modal-backdrop" id="moreSheet" onclick="if(event.target===this) closeModal('moreSheet')">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="Дополнительные разделы">
+    <div class="modal-head">
+      <h3>Ещё в хронике</h3>
+      <button type="button" class="modal-close" onclick="closeModal('moreSheet')" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="more-grid">
+        <button type="button" class="more-tile" onclick="closeModal('moreSheet');openTab('stats')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <b>Статистика</b>
+          <small>Графики, тепловая карта и профили</small>
+        </button>
+        <button type="button" class="more-tile" onclick="closeModal('moreSheet');openTab('rules')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><polyline points="9.5 17.5 21 6 21 3 18 3 6.5 14.5"/><line x1="11" y1="19" x2="5" y2="13"/><line x1="8" y1="16" x2="4" y2="20"/></svg>
+          <b>Шпаргалка боя</b>
+          <small>Реакции, урон и ловушки правил</small>
+        </button>
+        <button type="button" class="more-tile" onclick="closeModal('moreSheet');openWorldSub('map')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <b>Карта Приграничья</b>
+          <small>Маршрут, точки и приближение</small>
+        </button>
+        <button type="button" class="more-tile" onclick="closeModal('moreSheet');openWorldSub('board')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <b>Доска связей</b>
+          <small>Заговоры Привала и Новоселья</small>
+        </button>
+        <button type="button" class="more-tile" onclick="closeModal('moreSheet');toggleTheme()">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <b>Сменить тему</b>
+          <small>Пергамент / вечерняя «При свече»</small>
+        </button>
+        <a class="more-tile" href="chronicle.pdf" target="_blank" rel="noopener" onclick="closeModal('moreSheet')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <b>Кликабельный PDF</b>
+          <small>Полная книга на 71 страницу</small>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE FILTER BOTTOM SHEET -->
+<div class="modal-backdrop" id="filterSheet" onclick="if(event.target===this) closeModal('filterSheet')">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="Фильтры">
+    <div class="modal-head">
+      <h3 id="fsTitle">Фильтры</h3>
+      <button type="button" class="modal-close" onclick="closeModal('filterSheet')" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-body" id="fsBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-primary" id="fsApplyBtn" onclick="closeModal('filterSheet')" style="width:100%;justify-content:center;">Показать</button>
+    </div>
+  </div>
+</div>
+
 <!-- ENTITY CROSS-LINK POPOVER MODAL -->
 <div class="modal-backdrop" id="entityModal" onclick="if(event.target===this) closeModal('entityModal')">
   <div class="modal-box" role="dialog" aria-modal="true">
@@ -8001,7 +8447,7 @@ function toggleTheme() {
   const isParchment = root.getAttribute('data-theme') === 'parchment';
   const next = isParchment ? 'sepia' : 'parchment';
   root.setAttribute('data-theme', next);
-  document.getElementById('themeBtn').innerHTML = next === 'parchment' ? (CANDLE_ICON + ' При свече') : (BOOK_ICON + ' Пергамент');
+  document.getElementById('themeBtn').innerHTML = next === 'parchment' ? (CANDLE_ICON + ' <span class="top-lbl">При свече</span>') : (BOOK_ICON + ' <span class="top-lbl">Пергамент</span>');
   try { localStorage.setItem('sww_theme_v2', next); } catch (e) {}
 }
 
@@ -8010,7 +8456,7 @@ function toggleTheme() {
     const saved = localStorage.getItem('sww_theme_v2');
     if (saved === 'sepia') {
       document.documentElement.setAttribute('data-theme', 'sepia');
-      document.getElementById('themeBtn').innerHTML = BOOK_ICON + ' Пергамент';
+      document.getElementById('themeBtn').innerHTML = BOOK_ICON + ' <span class="top-lbl">Пергамент</span>';
     }
   } catch (e) {}
 })();
@@ -8214,6 +8660,10 @@ document.addEventListener('keydown', e => {
   } else if (e.key === 'Escape') {
     closeModal('entityModal');
     closeModal('globalSearchModal');
+    closeModal('moreSheet');
+    closeModal('filterSheet');
+    const vp = document.getElementById('mapViewport');
+    if (vp && vp.classList.contains('map-fullscreen')) toggleMapFullscreen();
   }
 });
 
@@ -8230,6 +8680,7 @@ function openTab(name, noScroll) {
   document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === name));
   const target = document.getElementById('tab-' + name);
   if (target) target.classList.add('active');
+  if (typeof syncMobileBottomNav === 'function') syncMobileBottomNav(name);
   if (!noScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -8238,7 +8689,10 @@ function openSub(parent, sub, btn) {
   container.querySelectorAll('.sub-pane').forEach(p => p.classList.remove('active'));
   container.querySelectorAll('.subtabs .btn').forEach(b => b.classList.remove('active'));
   document.getElementById(parent + '-sub-' + sub).classList.add('active');
-  if (btn) btn.classList.add('active');
+  if (btn) {
+    btn.classList.add('active');
+    if (window.innerWidth <= 680) btn.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }
 }
 
 function jumpCheckpoint(cpId) {
@@ -8498,7 +8952,11 @@ function selectMapPin(pinId) {
   const pin = MAP_PINS.find(p => p.id === pinId);
   if (!pin) return;
   document.querySelectorAll('.map-pin').forEach(el => el.classList.toggle('active', el.id === 'mbtn-' + pinId));
-  document.querySelectorAll('.map-quick-btn').forEach(el => el.classList.toggle('active', el.dataset.pin === pinId));
+  document.querySelectorAll('.map-quick-btn').forEach(el => {
+    const isAct = el.dataset.pin === pinId;
+    el.classList.toggle('active', isAct);
+    if (isAct && window.innerWidth <= 680) el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  });
   const npcChips = (pin.npcs || []).map(([t, id, lbl]) =>
     `<button type="button" class="mention-chip" onclick="openEntity('${t}','${id}',event)">${lbl}</button>`
   ).join('');
@@ -8532,10 +8990,26 @@ function setMapZoom(zoomed) {
   document.getElementById('mapZoomFullBtn')?.classList.toggle('active', !zoomed);
 }
 
+function toggleMapFullscreen() {
+  const vp = document.getElementById('mapViewport');
+  if (!vp) return;
+  const isFs = vp.classList.toggle('map-fullscreen');
+  document.body.style.overflow = isFs ? 'hidden' : '';
+}
+
 function switchBoard(key) {
   document.querySelectorAll('.cb-panel').forEach(p => p.classList.toggle('active', p.id === 'cb-panel-' + key));
   document.getElementById('cbBtnPrival')?.classList.toggle('active', key === 'prival');
   document.getElementById('cbBtnNovoselye')?.classList.toggle('active', key === 'novoselye');
+}
+
+function setBoardMode(mode) {
+  const card = document.getElementById('boardCard');
+  if (!card) return;
+  card.classList.toggle('mode-list', mode === 'list');
+  card.classList.toggle('mode-svg', mode === 'svg');
+  document.getElementById('cbModeList')?.classList.toggle('active', mode === 'list');
+  document.getElementById('cbModeSvg')?.classList.toggle('active', mode === 'svg');
 }
 
 function filterAch(sess, btn) {
@@ -8561,6 +9035,88 @@ function openQuotesSub(sub, focusId) {
       }
     }, 60);
   }
+}
+
+function syncMobileBottomNav(tabName) {
+  const activeKey = (tabName === 'stats' || tabName === 'rules') ? 'more' : tabName;
+  document.querySelectorAll('.mobile-bottom-nav .mbn-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.mtab === activeKey);
+  });
+}
+
+function openMoreSheet() {
+  document.getElementById('moreSheet')?.classList.add('open');
+}
+
+const FILTER_CONFIGS = {
+  npcs: {
+    title: 'Фильтр жителей и NPC',
+    btnId: 'mobNpcFilterBtn',
+    countId: 'npcCount',
+    mobCountId: 'mobNpcCount',
+    sourceSel: '#npcDesktopPills .btn',
+  },
+  clues: {
+    title: 'Фильтр доски загадок',
+    btnId: 'mobClueFilterBtn',
+    countId: 'clueCount',
+    mobCountId: 'mobClueCount',
+    sourceSel: '#clueDesktopPills .btn',
+  },
+  quotes: {
+    title: 'Фильтр перлов и цитат',
+    btnId: 'mobQuoteFilterBtn',
+    countId: 'quoteCount',
+    mobCountId: 'mobQuoteCount',
+    sourceSel: '#quoteDesktopPills .btn',
+  },
+  tl: {
+    title: 'Фильтр таймлайна',
+    btnId: 'mobTlFilterBtn',
+    countId: 'tlCount',
+    mobCountId: 'mobTlCount',
+    sourceSel: '#tlFilters .btn',
+  },
+};
+
+function openFilterSheet(scope) {
+  const cfg = FILTER_CONFIGS[scope];
+  if (!cfg) return;
+  document.getElementById('fsTitle').textContent = cfg.title;
+  const srcBtns = Array.from(document.querySelectorAll(cfg.sourceSel));
+  const box = document.getElementById('fsBody');
+  box.innerHTML = '<div class="fs-chips">' + srcBtns.map((b, i) =>
+    `<button type="button" class="fs-chip ${b.classList.contains('active') ? 'active' : ''}" onclick="applySheetFilter('${scope}', ${i})">${b.textContent}</button>`
+  ).join('') + '</div>';
+  const cntText = document.getElementById(cfg.countId)?.textContent || 'Готово';
+  document.getElementById('fsApplyBtn').textContent = 'Показать · ' + cntText.replace('Показано ', '');
+  document.getElementById('filterSheet').classList.add('open');
+}
+
+function applySheetFilter(scope, idx) {
+  const cfg = FILTER_CONFIGS[scope];
+  const srcBtns = Array.from(document.querySelectorAll(cfg.sourceSel));
+  if (srcBtns[idx]) srcBtns[idx].click();
+  document.querySelectorAll('#fsBody .fs-chip').forEach((c, i) => c.classList.toggle('active', i === idx));
+  const cntText = document.getElementById(cfg.countId)?.textContent || '';
+  const mobCnt = document.getElementById(cfg.mobCountId);
+  if (mobCnt) mobCnt.textContent = cntText.replace('Показано ', '');
+  const fBtn = document.getElementById(cfg.btnId);
+  if (fBtn) {
+    const label = srcBtns[idx]?.textContent || 'Фильтры';
+    const isAll = idx === 0;
+    fBtn.classList.toggle('has-filter', !isAll);
+    fBtn.textContent = isAll ? 'Фильтры' : ('Фильтр: ' + label);
+  }
+  document.getElementById('fsApplyBtn').textContent = 'Показать · ' + cntText.replace('Показано ', '');
+}
+
+function syncNpcSearchMob(val) {
+  const main = document.getElementById('npcSearch');
+  if (main) { main.value = val; applyNpcFilters(); }
+  const cnt = document.getElementById('npcCount')?.textContent || '';
+  const mc = document.getElementById('mobNpcCount');
+  if (mc) mc.textContent = cnt.replace('Показано ', '');
 }
 
 selectMapPin('pin_prival');
