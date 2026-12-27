@@ -5652,8 +5652,20 @@
     </div>
 
     <div id="world-sub-clues" class="sub-pane">
-      <div class="grid-2">
-        <article class="clue-card">
+      <div class="toolbar">
+        <div class="pill-group">
+          <button class="btn active" onclick="filterClues('all', this)">Все</button>
+          <button class="btn" onclick="filterClues('open', this)">Открытые</button>
+          <button class="btn" onclick="filterClues('partial', this)">В процессе / хвосты</button>
+          <button class="btn" onclick="filterClues('solved', this)">Раскрыто</button>
+          <button class="btn" onclick="filterClues('cp:novoselye', this)">📍 Новоселье</button>
+          <button class="btn" onclick="filterClues('cp:prival', this)">📍 Привал Путника</button>
+          <button class="btn" onclick="filterClues('cp:party', this)">Линии отряда</button>
+        </div>
+        <span class="count-pill" id="clueCount">Показано 8 из 8</span>
+      </div>
+      <div class="grid-2" id="cluesGrid">
+        <article class="clue-card" data-status="solved" data-cp="novoselye">
           <div class="clue-head">
             <h4>Культ Абаддона, отравление Ангуса и судьба Новоселья</h4>
             <span class="clue-badge st-solved">Раскрыто</span>
@@ -5663,7 +5675,7 @@
         </article>
         
 
-        <article class="clue-card">
+        <article class="clue-card" data-status="solved" data-cp="novoselye">
           <div class="clue-head">
             <h4>Откуда взялись гигантские крысы и что в провале Джонсона</h4>
             <span class="clue-badge st-solved">Раскрыто</span>
@@ -5673,7 +5685,7 @@
         </article>
         
 
-        <article class="clue-card">
+        <article class="clue-card" data-status="solved" data-cp="prival">
           <div class="clue-head">
             <h4>«Лев» на ферме Скачущего Гаса у Зелёных холмов</h4>
             <span class="clue-badge st-solved">Раскрыто</span>
@@ -5683,7 +5695,7 @@
         </article>
         
 
-        <article class="clue-card">
+        <article class="clue-card" data-status="open" data-cp="prival">
           <div class="clue-head">
             <h4>Тысячелетняя гробница Пирама Пика и 6 пропавших</h4>
             <span class="clue-badge st-open">Главное на S4</span>
@@ -5693,7 +5705,7 @@
         </article>
         
 
-        <article class="clue-card">
+        <article class="clue-card" data-status="partial" data-cp="party">
           <div class="clue-head">
             <h4>Вера Эльзы в Древних, обет правды и конфликт с Варитасом</h4>
             <span class="clue-badge st-partial">Линия героев</span>
@@ -5703,7 +5715,7 @@
         </article>
         
 
-        <article class="clue-card">
+        <article class="clue-card" data-status="open" data-cp="party">
           <div class="clue-head">
             <h4>Тайное письмо Армана и проклятие перстня графа де Вейра</h4>
             <span class="clue-badge st-open">Тайна</span>
@@ -5713,7 +5725,7 @@
         </article>
         
 
-        <article class="clue-card">
+        <article class="clue-card" data-status="open" data-cp="party">
           <div class="clue-head">
             <h4>Официальное название Вольного отряда и 10-50 золотых</h4>
             <span class="clue-badge st-open">Цель отряда</span>
@@ -5723,7 +5735,7 @@
         </article>
         
 
-        <article class="clue-card">
+        <article class="clue-card" data-status="partial" data-cp="novoselye">
           <div class="clue-head">
             <h4>Неопознанный свиток Айрис и хвосты Новоселья</h4>
             <span class="clue-badge st-partial">Хвосты</span>
@@ -6256,6 +6268,22 @@ function filterNpcs(cat, btn) {
     if (ok) shown++;
   });
   document.getElementById('npcCount').textContent = `Показано ${shown} из ${cards.length}`;
+}
+
+function filterClues(flt, btn) {
+  btn.parentElement.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('#cluesGrid .clue-card');
+  let shown = 0;
+  cards.forEach(c => {
+    let ok = false;
+    if (flt === 'all') ok = true;
+    else if (flt.startsWith('cp:')) ok = c.dataset.cp === flt.slice(3);
+    else ok = c.dataset.status === flt;
+    c.classList.toggle('hidden', !ok);
+    if (ok) shown++;
+  });
+  document.getElementById('clueCount').textContent = `Показано ${shown} из ${cards.length}`;
 }
 
 function filterQuotes(filter, btn) {
