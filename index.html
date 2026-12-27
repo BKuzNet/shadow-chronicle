@@ -1040,7 +1040,7 @@
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
     padding: 12px 16px; border-bottom: 1px solid var(--border-soft); background: var(--surface-2);
   }
-  .modal-head h3 { font-family: Georgia, serif; font-size: 16.5px; display: flex; align-items: center; gap: 8px; }
+  .modal-head h3 { font-family: var(--font-display); font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
   .modal-close { background: none; border: 1px solid var(--border); border-radius: 7px; padding: 3px 9px; cursor: pointer; color: var(--text-soft); font-weight: 700; }
   .modal-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 13.6px; line-height: 1.52; }
   .modal-foot { padding: 10px 16px; border-top: 1px solid var(--border-soft); display: flex; justify-content: flex-end; gap: 8px; background: var(--surface-2); }
@@ -1303,9 +1303,10 @@
   }
   @media (max-width: 640px) {
     .clocks-grid { grid-template-columns: 1fr; }
-    .map-stage.is-zoomed { transform: scale(1.65); }
-    .map-stage.is-zoomed .map-pin { transform: translate(-50%, -50%) scale(0.62); }
-    .mp-lbl { font-size: 9.5px; }
+    .map-stage.is-zoomed { transform: scale(1.82); }
+    .map-stage.is-zoomed .map-pin { transform: translate(-50%, -50%) scale(0.58); }
+    .map-pin .mp-lbl { display: none; }
+    .map-pin.active .mp-lbl { display: block; font-size: 10.5px; }
   }
 
 </style>
