@@ -1176,61 +1176,179 @@
   .clock-desc { font-size: 11.6px; color: var(--text-soft); line-height: 1.42; }
   .clock-cta { font-size: 11px; font-weight: 700; color: var(--plum); margin-top: auto; }
 
-  /* INTERACTIVE BORDERLANDS MAP */
-  .map-viewport {
-    position: relative; width: 100%; overflow: hidden; border-radius: 7px;
-    border: 1.5px solid var(--border); background: #D9C49F;
+  /* GRIMOIRE 3.9.3 STYLE LOCKED-VIEWPORT INTERACTIVE MAP & CONSPIRACY BOARD */
+  .gmap-shell {
+    position: relative; width: 100%; border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--border); box-shadow: var(--shadow); background: #1B1511;
   }
-  .map-stage {
-    position: relative; width: 100%; aspect-ratio: 1800 / 1286;
-    transform-origin: 80% 62%;
-    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  .gmap-stage {
+    position: relative; width: 100%; height: calc(100dvh - 205px); min-height: 480px; max-height: 82dvh;
+    overflow: hidden; background: #1C1713; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
   }
-  .map-stage.is-zoomed { transform: scale(1.95); }
-  .map-img { width: 100%; height: 100%; display: block; object-fit: cover; user-select: none; }
+  .gmap-stage.dragging { cursor: grabbing; }
+  .gmap-inner {
+    position: absolute; left: 0; top: 0; width: 1000px; height: 714.4px;
+    transform-origin: 0 0; will-change: transform;
+  }
+  .gmap-img { width: 1000px; height: 714.4px; display: block; pointer-events: none; user-select: none; }
   .map-route-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .map-pin {
-    position: absolute; transform: translate(-50%, -50%);
+  .gmap-pin {
+    position: absolute; transform: translate(-50%, -50%) scale(var(--pin-inv, 1));
     background: none; border: none; padding: 0; cursor: pointer; z-index: 4;
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
     font-family: var(--font-ui);
   }
-  .map-stage.is-zoomed .map-pin { transform: translate(-50%, -50%) scale(0.56); }
-  .map-pin.hidden { display: none; }
-  .mp-dot {
-    width: 24px; height: 24px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 800; color: #FCF9F3;
-    border: 2px solid #FCF9F3; box-shadow: 0 2px 7px rgba(0, 0, 0, 0.42);
+  .mp-pulse {
+    position: absolute; left: 50%; top: 14px; width: 32px; height: 32px;
+    margin-left: -16px; margin-top: -16px; border-radius: 50%;
+    border: 2px dashed #9E2A24; pointer-events: none;
+    animation: gmapPulse 2.6s ease-out infinite;
   }
-  .mp-done .mp-dot { background: #315E46; }
-  .mp-active .mp-dot { background: #593B52; box-shadow: 0 0 0 5px rgba(89, 59, 82, 0.38), 0 2px 8px rgba(0,0,0,0.45); }
+  @keyframes gmapPulse {
+    0% { opacity: 0.85; transform: scale(0.85); }
+    100% { opacity: 0; transform: scale(1.75); }
+  }
+  .mp-dot {
+    width: 28px; height: 28px; border-radius: 50%; position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; color: #FCF9F3;
+    border: 2.2px solid #FCF9F3; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.48);
+  }
+  .mp-done .mp-dot { background: #2D5A3E; }
+  .mp-active .mp-dot { background: #593B52; box-shadow: 0 0 0 4px rgba(89, 59, 82, 0.42), 0 2px 9px rgba(0,0,0,0.5); }
   .mp-target .mp-dot { background: #8B2F2F; }
-  .mp-landmark .mp-dot { background: #786A5B; width: 20px; height: 20px; font-size: 9px; }
+  .mp-landmark .mp-dot { background: #6E6153; width: 22px; height: 22px; font-size: 10px; }
   .mp-lbl {
     background: rgba(250, 245, 235, 0.94); color: #241D18;
-    border: 1px solid rgba(92, 72, 52, 0.35); border-radius: 4px;
-    padding: 1px 6px; font-size: 10.5px; font-weight: 700; white-space: nowrap;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.22);
+    border: 1px solid rgba(92, 72, 52, 0.35); border-radius: 5px;
+    padding: 1.5px 7px; font-size: 11px; font-weight: 700; white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.28);
   }
-  .map-pin.active { z-index: 8; }
-  .map-pin.active .mp-lbl { background: #593B52; color: #FCF9F3; border-color: #FCF9F3; }
-  .map-pin:hover { z-index: 9; }
-  .map-quick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 10px; }
-  .map-inspector {
-    margin-top: 10px; padding: 12px 14px; border-radius: 7px;
-    background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--plum);
-  }
-  .mi-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
-  .mi-head h4 { font-size: 16px; font-weight: 700; color: var(--text); }
-  .mi-text { font-size: 13px; color: var(--text-soft); line-height: 1.54; margin-bottom: 8px; }
-  .mi-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .gmap-pin.active { z-index: 8; }
+  .gmap-pin.active .mp-dot { transform: scale(1.14); }
+  .gmap-pin.active .mp-lbl { background: #593B52; color: #FCF9F3; border-color: #FCF9F3; }
 
-  /* CONSPIRACY BOARD (YANDEX MAPS STYLE FULL-AREA PAN & PINCH-ZOOM) */
+  /* GRIMOIRE FLOATING BOTTOM-RIGHT CONTROLS BAR */
+  .gmap-float-bar {
+    position: absolute; bottom: 10px; right: 10px; z-index: 12;
+    display: flex; align-items: center; gap: 5px; flex-wrap: nowrap;
+    max-width: calc(100% - 20px); transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .gmap-stage.has-sheet .gmap-float-bar { opacity: 0; transform: translateY(10px); pointer-events: none; }
+  .gmap-float-bar button {
+    min-width: 36px; min-height: 38px; padding: 5px 10px;
+    font-family: var(--font-ui); font-size: 12px; font-weight: 700;
+    border-radius: 10px; background: rgba(22, 18, 15, 0.88);
+    border: 1px solid rgba(250, 245, 235, 0.22); color: #FAF5EB;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.36); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(8px); white-space: nowrap;
+  }
+  .gmap-float-bar button:hover { background: rgba(42, 34, 28, 0.96); border-color: #C9944A; }
+  .gmap-float-bar button[aria-pressed="true"] { background: var(--plum); border-color: #C9944A; }
+
+  /* GRIMOIRE FLOATING SEARCH POPOVER */
+  .gmap-search-pop {
+    position: absolute; top: 10px; left: 10px; right: 10px; z-index: 14;
+    max-width: 400px; background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    display: flex; flex-direction: column; max-height: min(68%, 360px);
+    overflow: hidden; touch-action: pan-y; cursor: default;
+  }
+  .gmap-search-pop[hidden] { display: none; }
+  .gmap-search-head {
+    display: flex; align-items: center; gap: 6px; padding: 6px 8px 6px 12px;
+    border-bottom: 1px solid var(--border-soft); flex: none;
+  }
+  .gmap-search-head input {
+    flex: 1; min-width: 0; min-height: 38px; padding: 6px 4px; border: 0;
+    background: transparent; color: var(--text); font-family: var(--font-ui); font-size: 14.5px; outline: none;
+  }
+  .gmap-ico-btn {
+    width: 36px; min-width: 36px; min-height: 36px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); border-radius: 9px;
+    font-size: 18px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .gmap-search-list { overflow-y: auto; overscroll-behavior: contain; padding: 4px 6px 6px; display: grid; gap: 2px; }
+  .gmap-search-item {
+    width: 100%; text-align: left; border: 0; background: transparent; border-radius: 9px;
+    padding: 9px 10px; min-height: 42px; display: flex; align-items: baseline; justify-content: space-between;
+    gap: 8px; cursor: pointer; font-family: var(--font-ui);
+  }
+  .gmap-search-item:hover { background: var(--surface-2); }
+  .gmap-search-item strong { font-size: 13.5px; color: var(--text); font-weight: 700; }
+  .gmap-search-item small { font-size: 11px; color: var(--ochre); font-weight: 600; white-space: nowrap; }
+
+  /* GRIMOIRE SWIPEABLE FLOATING BOTTOM SHEET INSIDE MAP */
+  .gmap-loc-sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 15;
+    background: var(--surface); color: var(--text); border-top: 1px solid var(--border);
+    border-radius: 20px 20px 0 0; box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.34);
+    max-height: 50%; display: flex; flex-direction: column; overflow: hidden;
+    transform: translate3d(0, 108%, 0); pointer-events: none;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.22s ease;
+    touch-action: pan-y; user-select: text; cursor: default;
+  }
+  .gmap-loc-sheet.is-open { transform: translateZ(0); pointer-events: auto; }
+  .gmap-loc-sheet.is-expanded { max-height: 78%; }
+  @media (min-width: 760px) {
+    .gmap-loc-sheet {
+      left: 12px; right: auto; bottom: 12px; width: min(410px, calc(100% - 24px));
+      border: 1px solid var(--border); border-radius: 16px; max-height: 60%;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+    }
+  }
+  .gmap-sheet-drag {
+    width: 100%; min-height: 24px; padding: 7px 0 3px; border: 0; background: transparent;
+    display: flex; align-items: center; justify-content: center; flex: none; cursor: pointer;
+  }
+  .gmap-sheet-bar { width: 38px; height: 4px; border-radius: 99px; background: var(--border); display: block; }
+  .gmap-sheet-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    padding: 2px 14px 8px; border-bottom: 1px solid var(--border-soft); flex: none;
+  }
+  .gmap-sheet-titles { min-width: 0; flex: 1; }
+  .gmap-sheet-kind { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ochre); font-weight: 700; }
+  .gmap-sheet-title { font-family: var(--font-display); font-size: 18px; font-weight: 800; margin-top: 2px; color: var(--text); line-height: 1.18; }
+  .gmap-sheet-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+  .gmap-sheet-body { padding: 10px 14px 14px; overflow-y: auto; overscroll-behavior: contain; font-size: 13.2px; line-height: 1.52; flex: 1; min-height: 0; }
+  .gmap-sheet-body p { color: var(--text-soft); margin-bottom: 10px; }
+  .gmap-nav-row { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-soft); }
+
+  .gmap-shell.fullscreen {
+    position: fixed !important; inset: 0 !important; z-index: 260 !important;
+    border-radius: 0 !important; border: none !important; display: flex; flex-direction: column;
+  }
+  .gmap-shell.fullscreen .gmap-stage,
+  .gmap-shell.fullscreen .cb-ymap-shell {
+    flex: 1 !important; height: 100dvh !important; max-height: none !important; min-height: 0 !important;
+  }
+  .gmap-shell.fullscreen .gmap-float-bar { bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .gmap-shell.fullscreen .gmap-loc-sheet { padding-bottom: env(safe-area-inset-bottom); }
+
+  /* GRIMOIRE MAP-LOCKED FULL-SCREEN VIEWPORT MODE (MOBILE & DESKTOP CANVAS!) */
+  body.map-locked { height: 100dvh; overflow: hidden !important; display: flex; flex-direction: column; padding-bottom: 0 !important; }
+  body.map-locked .topbar { flex: none; }
+  body.map-locked .wrap {
+    flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column;
+    overflow: hidden; padding-bottom: 10px !important;
+  }
+  body.map-locked .footer { display: none !important; }
+  body.map-locked #tab-world.active { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  body.map-locked #tab-world .subtabs { flex: none; }
+  body.map-locked #world-sub-map.active,
+  body.map-locked #world-sub-board.active {
+    flex: 1; min-height: 0; display: flex; flex-direction: column;
+  }
+  body.map-locked .gmap-shell { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  body.map-locked .gmap-stage,
+  body.map-locked .cb-ymap-shell { flex: 1; height: auto !important; min-height: 0 !important; max-height: none !important; }
+
+  /* CONSPIRACY BOARD (SAME GRIMOIRE LOCKED CANVAS + FLOAT BAR) */
   .cb-card { padding: 0; overflow: hidden; }
   .cb-ymap-shell {
-    position: relative; width: 100%; height: 540px; overflow: hidden;
+    position: relative; width: 100%; height: calc(100dvh - 205px); min-height: 480px; overflow: hidden;
     background-color: var(--surface-2);
     background-image: radial-gradient(var(--border) 1px, transparent 1px);
     background-size: 20px 20px;
@@ -1253,14 +1371,14 @@
   .cb-edge-lbl { font-family: var(--font-ui); font-size: 9.6px; font-weight: 700; }
 
   .cb-float-top {
-    position: absolute; top: 10px; left: 10px; right: 62px; z-index: 12;
-    display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; pointer-events: none;
+    position: absolute; top: 10px; left: 10px; right: 10px; z-index: 12;
+    display: flex; align-items: center; justify-content: space-between; gap: 7px; pointer-events: none;
   }
   .cb-float-top > * { pointer-events: auto; }
   .cb-seg {
     display: inline-flex; padding: 3px; border-radius: 99px;
     background: color-mix(in srgb, var(--surface) 92%, transparent);
-    border: 1px solid var(--border); box-shadow: 0 3px 12px rgba(24, 18, 12, 0.14);
+    border: 1px solid var(--border); box-shadow: 0 3px 12px rgba(24, 18, 12, 0.16);
     backdrop-filter: blur(8px);
   }
   .cb-seg-btn {
@@ -1274,45 +1392,25 @@
     border: 1px solid var(--border); border-radius: 99px; min-height: 38px;
     padding: 6px 12px; font-family: var(--font-ui); font-size: 12px; font-weight: 700;
     background: color-mix(in srgb, var(--surface) 92%, transparent); color: var(--text);
-    box-shadow: 0 3px 12px rgba(24, 18, 12, 0.14); backdrop-filter: blur(8px);
+    box-shadow: 0 3px 12px rgba(24, 18, 12, 0.16); backdrop-filter: blur(8px);
     cursor: pointer; white-space: nowrap;
   }
   .cb-pill-btn.active { background: var(--plum); color: #FCF9F3; border-color: var(--plum); }
-  .cb-float-right {
-    position: absolute; right: 10px; top: 50%; transform: translateY(-50%); z-index: 12;
-    display: flex; flex-direction: column; gap: 7px;
-  }
-  .cb-fab {
-    width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--border);
-    background: color-mix(in srgb, var(--surface) 93%, transparent); color: var(--text);
-    font-size: 19px; font-weight: 700; line-height: 1; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 3px 12px rgba(24, 18, 12, 0.16); backdrop-filter: blur(8px);
-    font-family: var(--font-ui);
-  }
-  .cb-fab:hover { background: var(--surface); border-color: var(--ochre); }
-  .cb-fab:active { transform: scale(0.94); }
   .cb-float-bottom {
-    position: absolute; left: 10px; right: 62px; bottom: 10px; z-index: 11;
-    pointer-events: none; display: flex; justify-content: flex-start;
+    position: absolute; left: 10px; bottom: 56px; z-index: 11; pointer-events: none;
   }
   .cb-legend {
-    display: inline-flex; flex-wrap: wrap; gap: 9px; font-size: 10.8px; color: var(--text-soft);
+    display: inline-flex; flex-wrap: wrap; gap: 9px; font-size: 10.6px; color: var(--text-soft);
     background: color-mix(in srgb, var(--surface) 90%, transparent);
-    border: 1px solid var(--border); border-radius: 99px; padding: 4px 11px;
-    box-shadow: 0 2px 10px rgba(24, 18, 12, 0.10); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 99px; padding: 4px 10px;
+    box-shadow: 0 2px 10px rgba(24, 18, 12, 0.12); backdrop-filter: blur(8px);
   }
   .cb-legend i { display: inline-block; width: 9px; height: 3px; border-radius: 2px; vertical-align: 3px; margin-right: 4px; }
 
-  .cb-card.mode-list .cb-ymap-shell { height: auto; min-height: 300px; background-image: none; padding: 58px 12px 14px; }
-  .cb-card.mode-list .cb-viewport, .cb-card.mode-list .cb-float-right, .cb-card.mode-list .cb-float-bottom { display: none; }
+  .cb-card.mode-list .cb-ymap-shell { overflow-y: auto; background-image: none; padding: 58px 12px 24px; }
+  .cb-card.mode-list .cb-viewport, .cb-card.mode-list .gmap-float-bar, .cb-card.mode-list .cb-float-bottom { display: none; }
   .cb-card.mode-list .cb-mobile-list { display: flex; flex-direction: column; gap: 8px; }
   .cb-card.mode-svg .cb-mobile-list { display: none; }
-
-  .cb-ymap-shell.cb-fullscreen {
-    position: fixed !important; inset: 0 !important; z-index: 260 !important;
-    width: 100vw !important; height: 100dvh !important; border-radius: 0 !important;
-  }
 
   /* DEBTS & OATHS LEDGER */
   .debt-list { display: flex; flex-direction: column; gap: 9px; }
@@ -1513,20 +1611,20 @@
       to { transform: translateY(0); opacity: 1; }
     }
 
-    /* MAP & CONSPIRACY BOARD MOBILE ERGONOMICS (EDGE-TO-EDGE FULL FREE HEIGHT LIKE YANDEX MAPS!) */
-    .map-stage.is-zoomed { transform: scale(1.82); }
-    .map-stage.is-zoomed .map-pin { transform: translate(-50%, -50%) scale(0.58); }
-    .map-pin .mp-lbl { display: none; }
-    .map-pin.active .mp-lbl { display: block; font-size: 10.5px; }
-    #world-sub-board { margin: 0 -10px -24px; }
-    .cb-card { border-radius: 0; border-left: none; border-right: none; box-shadow: none; }
-    .cb-card.mode-svg .cb-ymap-shell {
-      height: calc(100dvh - 166px - env(safe-area-inset-bottom));
-      min-height: 460px;
+    /* GRIMOIRE MAP-LOCKED EDGE-TO-EDGE CANVAS ON MOBILE (100% FREE HEIGHT!) */
+    body.map-locked .wrap {
+      padding: 8px 0 calc(58px + env(safe-area-inset-bottom)) !important;
     }
-    .cb-float-top { top: 8px; left: 8px; right: 8px; justify-content: space-between; }
-    .cb-float-right { right: 8px; top: auto; bottom: 54px; transform: none; }
-    .cb-float-bottom { left: 8px; right: 62px; bottom: 10px; }
+    body.map-locked #tab-world .subtabs {
+      width: calc(100% - 20px); margin: 0 10px 8px;
+    }
+    body.map-locked .gmap-shell { border-radius: 0; border-left: none; border-right: none; border-bottom: none; box-shadow: none; }
+    .gmap-pin .mp-lbl { display: none; }
+    .gmap-pin.active .mp-lbl { display: block; font-size: 11px; }
+    .gmap-float-bar { gap: 4px; right: 8px; bottom: 8px; max-width: calc(100% - 16px); }
+    .gmap-float-bar button { min-width: 34px; padding: 5px 8px; font-size: 11.5px; }
+    .cb-float-top { top: 8px; left: 8px; right: 8px; }
+    .cb-float-bottom { left: 8px; bottom: 54px; }
 
     /* KILL COUNT TABLE -> STACKED MOBILE CARDS (ZERO HORIZONTAL SCROLL!) */
     .kc-table thead { display: none; }
@@ -6997,26 +7095,10 @@
 
     <div id="world-sub-map" class="sub-pane">
       
-    <div class="card map-card">
-      <div class="toolbar map-toolbar" style="margin-bottom:10px;">
-        <div class="pill-group h-scroll-rail">
-          <button type="button" class="btn btn-xs active" onclick="filterMapPins('all', this)">Все (7)</button>
-          <button type="button" class="btn btn-xs" onclick="filterMapPins('done', this)">Пройдено</button>
-          <button type="button" class="btn btn-xs" onclick="filterMapPins('active', this)">Сейчас</button>
-          <button type="button" class="btn btn-xs" onclick="filterMapPins('target', this)">Цели S4+</button>
-          <button type="button" class="btn btn-xs" onclick="filterMapPins('landmark', this)">Ориентиры</button>
-        </div>
-        <div class="pill-group h-scroll-rail">
-          <button type="button" class="btn btn-xs active" id="mapZoomRegionBtn" onclick="setMapZoom(true)">Наш регион</button>
-          <button type="button" class="btn btn-xs" id="mapZoomFullBtn" onclick="setMapZoom(false)">Весь континент</button>
-          <button type="button" class="btn btn-xs" id="mapFsBtn" onclick="toggleMapFullscreen()">⛶ На весь экран</button>
-        </div>
-      </div>
-
-      <div class="map-viewport" id="mapViewport">
-        <button type="button" class="map-fs-close" onclick="toggleMapFullscreen()" aria-label="Закрыть полноэкранную карту">✕ Закрыть карту</button>
-        <div class="map-stage is-zoomed" id="mapStage">
-          <img src="borderlands-map.webp" alt="Карта Приграничья (Тень Странного Волшебника)" class="map-img" loading="lazy">
+    <div class="gmap-shell" id="mapShell">
+      <div class="gmap-stage" id="mapViewport">
+        <div class="gmap-inner" id="mapStage">
+          <img src="borderlands-map.webp" alt="Карта Приграничья (Тень Странного Волшебника)" class="gmap-img" draggable="false">
           <svg class="map-route-svg" viewBox="0 0 1000 714.4" preserveAspectRatio="none" aria-hidden="true">
             <path d="M 834.0 395.8 Q 780.0 423.5 726.0 427.2" fill="none" stroke="#2D5A3E" stroke-width="3.2" stroke-linecap="round"/>
             <path d="M 726.0 427.2 Q 743.0 437.2 748.0 447.2" fill="none" stroke="#8F632C" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round"/>
@@ -7024,80 +7106,103 @@
             <path d="M 726.0 427.2 Q 617.5 472.4 509.0 481.5" fill="none" stroke="#593B52" stroke-width="2.2" stroke-dasharray="4 7" stroke-opacity="0.72" stroke-linecap="round"/>
           </svg>
           
-        <button type="button" class="map-pin mp-done" id="mbtn-pin_novoselye" data-cat="done"
-                style="left:83.4%;top:55.4%" onclick="selectMapPin('pin_novoselye')">
+        <button type="button" class="gmap-pin mp-done" id="mbtn-pin_novoselye" data-pin="pin_novoselye" data-cat="done"
+                style="left:83.4%;top:55.4%" onclick="openMapSheet('pin_novoselye', false)">
+          
           <span class="mp-dot">✓</span>
           <span class="mp-lbl">Новоселье</span>
         </button>
         
-        <button type="button" class="map-pin mp-active active" id="mbtn-pin_prival" data-cat="active"
-                style="left:72.6%;top:59.8%" onclick="selectMapPin('pin_prival')">
+        <button type="button" class="gmap-pin mp-active" id="mbtn-pin_prival" data-pin="pin_prival" data-cat="active"
+                style="left:72.6%;top:59.8%" onclick="openMapSheet('pin_prival', false)">
+          <span class="mp-pulse" aria-hidden="true"></span>
           <span class="mp-dot">●</span>
           <span class="mp-lbl">«Привал Путника»</span>
         </button>
         
-        <button type="button" class="map-pin mp-done" id="mbtn-pin_hills" data-cat="done"
-                style="left:74.8%;top:62.6%" onclick="selectMapPin('pin_hills')">
+        <button type="button" class="gmap-pin mp-done" id="mbtn-pin_hills" data-pin="pin_hills" data-cat="done"
+                style="left:74.8%;top:62.6%" onclick="openMapSheet('pin_hills', false)">
+          
           <span class="mp-dot">✓</span>
           <span class="mp-lbl">Зелёные холмы (Ферма Гаса)</span>
         </button>
         
-        <button type="button" class="map-pin mp-target" id="mbtn-pin_piram" data-cat="target"
-                style="left:73.8%;top:53.6%" onclick="selectMapPin('pin_piram')">
+        <button type="button" class="gmap-pin mp-target" id="mbtn-pin_piram" data-pin="pin_piram" data-cat="target"
+                style="left:73.8%;top:53.6%" onclick="openMapSheet('pin_piram', false)">
+          
           <span class="mp-dot">?</span>
           <span class="mp-lbl">Гробница Пирама Пика</span>
         </button>
         
-        <button type="button" class="map-pin mp-target" id="mbtn-pin_towers" data-cat="target"
-                style="left:50.9%;top:67.4%" onclick="selectMapPin('pin_towers')">
+        <button type="button" class="gmap-pin mp-target" id="mbtn-pin_towers" data-pin="pin_towers" data-cat="target"
+                style="left:50.9%;top:67.4%" onclick="openMapSheet('pin_towers', false)">
+          
           <span class="mp-dot">★</span>
           <span class="mp-lbl">Четыре Башни</span>
         </button>
         
-        <button type="button" class="map-pin mp-landmark" id="mbtn-pin_climb" data-cat="landmark"
-                style="left:88.4%;top:51.6%" onclick="selectMapPin('pin_climb')">
+        <button type="button" class="gmap-pin mp-landmark" id="mbtn-pin_climb" data-pin="pin_climb" data-cat="landmark"
+                style="left:88.4%;top:51.6%" onclick="openMapSheet('pin_climb', false)">
+          
           <span class="mp-dot">◆</span>
           <span class="mp-lbl">Подъём и Пристанище</span>
         </button>
         
-        <button type="button" class="map-pin mp-landmark" id="mbtn-pin_meadows" data-cat="landmark"
-                style="left:78.6%;top:58.6%" onclick="selectMapPin('pin_meadows')">
+        <button type="button" class="gmap-pin mp-landmark" id="mbtn-pin_meadows" data-pin="pin_meadows" data-cat="landmark"
+                style="left:78.6%;top:58.6%" onclick="openMapSheet('pin_meadows', false)">
+          
           <span class="mp-dot">◆</span>
           <span class="mp-lbl">Призрачные луга</span>
         </button>
         
         </div>
-      </div>
 
-      <div class="map-quick-row h-scroll-rail">
-        <span class="card-meta mob-hide" style="margin-right:4px;">Точка:</span>
-        
-        <button type="button" class="btn btn-xs map-quick-btn" data-pin="pin_novoselye" onclick="selectMapPin('pin_novoselye')">Новоселье</button>
-        
-        <button type="button" class="btn btn-xs map-quick-btn active" data-pin="pin_prival" onclick="selectMapPin('pin_prival')">«Привал Путника»</button>
-        
-        <button type="button" class="btn btn-xs map-quick-btn" data-pin="pin_hills" onclick="selectMapPin('pin_hills')">Зелёные холмы (Ферма Гаса)</button>
-        
-        <button type="button" class="btn btn-xs map-quick-btn" data-pin="pin_piram" onclick="selectMapPin('pin_piram')">Гробница Пирама Пика</button>
-        
-        <button type="button" class="btn btn-xs map-quick-btn" data-pin="pin_towers" onclick="selectMapPin('pin_towers')">Четыре Башни</button>
-        
-        <button type="button" class="btn btn-xs map-quick-btn" data-pin="pin_climb" onclick="selectMapPin('pin_climb')">Подъём и Пристанище</button>
-        
-        <button type="button" class="btn btn-xs map-quick-btn" data-pin="pin_meadows" onclick="selectMapPin('pin_meadows')">Призрачные луга</button>
-        
-      </div>
+        <!-- GRIMOIRE-STYLE FLOATING SEARCH POPOVER -->
+        <div class="gmap-search-pop" id="mapSearchPop" hidden>
+          <div class="gmap-search-head">
+            <input type="search" id="mapSearchInput" placeholder="Поиск места на карте..." oninput="renderMapSearchList(this.value)" aria-label="Поиск места на карте">
+            <button type="button" class="gmap-ico-btn" onclick="closeMapSearch()" aria-label="Закрыть поиск">×</button>
+          </div>
+          <div class="gmap-search-list" id="mapSearchList"></div>
+        </div>
 
-      <div class="map-inspector" id="mapInspector"></div>
+        <!-- GRIMOIRE-STYLE FLOATING BOTTOM-RIGHT CONTROLS BAR -->
+        <div class="gmap-float-bar" id="mapFloatBar">
+          <button type="button" id="mapSearchToggleBtn" onclick="toggleMapSearch()">Места</button>
+          <button type="button" onclick="gmapZoomStep(0.78)" aria-label="Уменьшить карту">−</button>
+          <button type="button" onclick="gmapZoomStep(1.28)" aria-label="Увеличить карту">+</button>
+          <button type="button" onclick="gmapResetView(true)">Регион</button>
+          <button type="button" onclick="gmapResetView(false)">Вся</button>
+          <button type="button" id="mapFsBtn" onclick="toggleMapFullscreen()">Крупно</button>
+        </div>
+
+        <!-- GRIMOIRE-STYLE SWIPEABLE LOCATION BOTTOM SHEET -->
+        <aside class="gmap-loc-sheet" id="mapLocSheet" aria-label="Описание места на карте" aria-hidden="true">
+          <button type="button" class="gmap-sheet-drag" id="mapSheetHandle" aria-label="Изменить высоту карточки">
+            <span class="gmap-sheet-bar" aria-hidden="true"></span>
+          </button>
+          <div class="gmap-sheet-head">
+            <div class="gmap-sheet-titles">
+              <div class="gmap-sheet-kind" id="mapLocKind"></div>
+              <h3 class="gmap-sheet-title" id="mapLocTitle"></h3>
+            </div>
+            <div class="gmap-sheet-actions">
+              <button type="button" class="btn btn-xs" id="mapLocFocusBtn" onclick="gmapFocusSelected()">Приблизить</button>
+              <button type="button" class="gmap-ico-btn" onclick="closeMapSheet()" aria-label="Закрыть описание места">×</button>
+            </div>
+          </div>
+          <div class="gmap-sheet-body" id="mapLocBody"></div>
+        </aside>
+      </div>
     </div>
     
     </div>
 
     <div id="world-sub-board" class="sub-pane">
       
-    <div class="card cb-card mode-svg" id="boardCard">
+    <div class="gmap-shell cb-card mode-svg" id="boardCard">
       <div class="cb-ymap-shell" id="boardShell">
-        <!-- FLOATING TOP-LEFT: BOARD SWITCHER (Yandex Maps pill style) -->
+        <!-- FLOATING TOP: BOARD SWITCHER & LIST MODE -->
         <div class="cb-float-top">
           <div class="cb-seg">
             <button type="button" class="cb-seg-btn active" id="cbBtnPrival" onclick="switchBoard('prival')">Привал (S4)</button>
@@ -7106,15 +7211,15 @@
           <button type="button" class="cb-pill-btn" id="cbModeToggleBtn" onclick="toggleBoardMode()">Список</button>
         </div>
 
-        <!-- FLOATING RIGHT: YANDEX MAPS ZOOM / CENTER / FULLSCREEN STACK -->
-        <div class="cb-float-right" id="cbZoomControls">
-          <button type="button" class="cb-fab" onclick="cbZoomStep(1.28)" aria-label="Приблизить">+</button>
-          <button type="button" class="cb-fab" onclick="cbZoomStep(0.78)" aria-label="Отдалить">−</button>
-          <button type="button" class="cb-fab" onclick="cbResetView()" aria-label="Отцентрировать">⌖</button>
-          <button type="button" class="cb-fab" id="cbFsBtn" onclick="toggleBoardFullscreen()" aria-label="На весь экран">⛶</button>
+        <!-- GRIMOIRE-STYLE FLOATING BOTTOM-RIGHT CONTROLS BAR -->
+        <div class="gmap-float-bar" id="cbZoomControls">
+          <button type="button" onclick="cbZoomStep(0.78)" aria-label="Отдалить">−</button>
+          <button type="button" onclick="cbZoomStep(1.28)" aria-label="Приблизить">+</button>
+          <button type="button" onclick="cbResetView()" aria-label="Сброс">Сброс</button>
+          <button type="button" id="cbFsBtn" onclick="toggleBoardFullscreen()">Крупно</button>
         </div>
 
-        <!-- FLOATING BOTTOM: LEGEND & HINT -->
+        <!-- FLOATING BOTTOM-LEFT LEGEND -->
         <div class="cb-float-bottom" id="cbFloatHint">
           <div class="cb-legend">
             <span><i style="background:var(--terra)"></i>Заговор</span>
@@ -8744,10 +8849,12 @@ document.addEventListener('keydown', e => {
     closeModal('globalSearchModal');
     closeModal('moreSheet');
     closeModal('filterSheet');
-    const vp = document.getElementById('mapViewport');
-    if (vp && vp.classList.contains('map-fullscreen')) toggleMapFullscreen();
-    const bs = document.getElementById('boardShell');
-    if (bs && bs.classList.contains('cb-fullscreen')) toggleBoardFullscreen();
+    const ms = document.getElementById('mapShell');
+    if (ms && ms.classList.contains('fullscreen')) toggleMapFullscreen();
+    const bc = document.getElementById('boardCard');
+    if (bc && bc.classList.contains('fullscreen')) toggleBoardFullscreen();
+    if (typeof closeMapSearch === 'function') closeMapSearch();
+    if (typeof closeMapSheet === 'function') closeMapSheet();
   }
 });
 
@@ -8765,7 +8872,8 @@ function openTab(name, noScroll) {
   const target = document.getElementById('tab-' + name);
   if (target) target.classList.add('active');
   if (typeof syncMobileBottomNav === 'function') syncMobileBottomNav(name);
-  if (!noScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (typeof syncMapLockedBody === 'function') syncMapLockedBody();
+  if (!noScroll && !document.body.classList.contains('map-locked')) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function openSub(parent, sub, btn) {
@@ -8773,9 +8881,7 @@ function openSub(parent, sub, btn) {
   container.querySelectorAll('.sub-pane').forEach(p => p.classList.remove('active'));
   container.querySelectorAll('.subtabs .btn').forEach(b => b.classList.remove('active'));
   document.getElementById(parent + '-sub-' + sub).classList.add('active');
-  if (parent === 'world' && sub === 'board' && typeof cbResetView === 'function') {
-    setTimeout(() => cbResetView(), 30);
-  }
+  if (typeof syncMapLockedBody === 'function') syncMapLockedBody();
   if (btn) {
     btn.classList.add('active');
     if (window.innerWidth <= 680) btn.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
@@ -9035,54 +9141,284 @@ renderQuestions('all');
 syncReadUI();
 refreshContinueBtns();
 
-function selectMapPin(pinId) {
+/* === GRIMOIRE-STYLE BORDERLANDS MAP ENGINE (PAN, PINCH-ZOOM, SEARCH POP, SWIPE SHEET) === */
+const gmapState = { scale: 1, x: 0, y: 0, init: false, selectedId: '' };
+
+function syncMapLockedBody() {
+  const worldActive = document.getElementById('tab-world')?.classList.contains('active');
+  const mapActive = document.getElementById('world-sub-map')?.classList.contains('active');
+  const boardActive = document.getElementById('world-sub-board')?.classList.contains('active');
+  const isCanvas = !!(worldActive && (mapActive || boardActive));
+  document.body.classList.toggle('map-locked', isCanvas);
+  if (worldActive && mapActive) setTimeout(() => { if (!gmapState.init) gmapResetView(true); else gmapApply(); }, 35);
+  if (worldActive && boardActive) setTimeout(() => cbResetView(), 35);
+}
+
+function gmapApply(animate) {
+  const inner = document.getElementById('mapStage');
+  if (!inner) return;
+  inner.style.transition = animate ? 'transform 0.28s cubic-bezier(0.22,1,0.36,1)' : 'none';
+  inner.style.transform = `translate3d(${gmapState.x}px, ${gmapState.y}px, 0) scale(${gmapState.scale})`;
+  const inv = Math.max(0.42, Math.min(1.5, 1 / gmapState.scale));
+  inner.style.setProperty('--pin-inv', inv.toFixed(3));
+}
+
+function gmapResetView(focusRegion) {
+  const vp = document.getElementById('mapViewport');
+  if (!vp) return;
+  const vw = vp.clientWidth || window.innerWidth;
+  const vh = vp.clientHeight || 500;
+  if (focusRegion) {
+    // Center nicely on campaign corridor AND fill 100% of stage height (zero dark letterbox strip!)
+    const spanW = 460, spanH = 260;
+    const minFillH = (vh + 8) / 714.4;
+    const sc = Math.max(minFillH, Math.min(2.3, Math.min(vw / spanW, vh / spanH) * 0.96));
+    gmapState.scale = sc;
+    gmapState.x = Math.round(vw / 2 - 710 * sc);
+    gmapState.y = Math.round(Math.min(0, Math.max(vh - 714.4 * sc, vh / 2 - 425 * sc)));
+  } else {
+    const sc = Math.max(0.32, Math.min(vw / 1000, vh / 714.4) * 0.96);
+    gmapState.scale = sc;
+    gmapState.x = Math.round((vw - 1000 * sc) / 2);
+    gmapState.y = Math.round((vh - 714.4 * sc) / 2);
+  }
+  gmapState.init = true;
+  gmapApply(true);
+}
+
+function gmapZoomStep(factor) {
+  const vp = document.getElementById('mapViewport');
+  if (!vp) return;
+  if (!gmapState.init) gmapResetView(true);
+  const vw = vp.clientWidth, vh = vp.clientHeight;
+  const nextScale = Math.max(0.32, Math.min(3.6, gmapState.scale * factor));
+  const ratio = nextScale / gmapState.scale;
+  gmapState.x = vw / 2 - (vw / 2 - gmapState.x) * ratio;
+  gmapState.y = vh / 2 - (vh / 2 - gmapState.y) * ratio;
+  gmapState.scale = nextScale;
+  gmapApply(true);
+}
+
+function gmapFocusPin(pinId, zoomScale) {
   const pin = MAP_PINS.find(p => p.id === pinId);
-  if (!pin) return;
-  document.querySelectorAll('.map-pin').forEach(el => el.classList.toggle('active', el.id === 'mbtn-' + pinId));
-  document.querySelectorAll('.map-quick-btn').forEach(el => {
-    const isAct = el.dataset.pin === pinId;
-    el.classList.toggle('active', isAct);
-    if (isAct && window.innerWidth <= 680) el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
-  });
+  const vp = document.getElementById('mapViewport');
+  if (!pin || !vp) return;
+  const vw = vp.clientWidth, vh = vp.clientHeight;
+  const sc = zoomScale || Math.max(gmapState.scale, vw <= 680 ? 1.55 : 1.75);
+  const px = pin.x * 10, py = pin.y * 7.144;
+  // Offset vertically slightly upward on mobile so the pin sits cleanly above the bottom sheet!
+  const targetY = vw <= 680 ? vh * 0.30 : vh * 0.44;
+  gmapState.scale = Math.min(3.4, sc);
+  gmapState.x = Math.round(vw / 2 - px * gmapState.scale);
+  gmapState.y = Math.round(targetY - py * gmapState.scale);
+  gmapState.init = true;
+  gmapApply(true);
+}
+
+function gmapFocusSelected() {
+  if (gmapState.selectedId) gmapFocusPin(gmapState.selectedId, 2.15);
+}
+
+function openMapSheet(pinId, shouldFocus) {
+  const idx = MAP_PINS.findIndex(p => p.id === pinId);
+  if (idx < 0) return;
+  const pin = MAP_PINS[idx];
+  gmapState.selectedId = pinId;
+  closeMapSearch();
+  document.querySelectorAll('.gmap-pin').forEach(el => el.classList.toggle('active', el.dataset.pin === pinId));
+  document.getElementById('mapLocKind').textContent = `${pin.badge} · ${pin.sessions}`;
+  document.getElementById('mapLocTitle').textContent = pin.name;
   const npcChips = (pin.npcs || []).map(([t, id, lbl]) =>
     `<button type="button" class="mention-chip" onclick="openEntity('${t}','${id}',event)">${lbl}</button>`
   ).join('');
   const chChips = (pin.links || []).map(([lbl, s, c]) =>
     `<button type="button" class="ch-jump-chip" onclick="jumpToChapter(${s},${c})">📖 ${lbl}</button>`
   ).join('');
-  const badgeCls = pin.cat === 'done' ? 'st-solved' : (pin.cat === 'target' ? 'st-open' : 'st-partial');
-  document.getElementById('mapInspector').innerHTML = `
-    <div class="mi-head">
-      <h4>${pin.name}</h4>
-      <span class="clue-badge ${badgeCls}">${pin.badge} · ${pin.sessions}</span>
-    </div>
-    <p class="mi-text">${pin.summary}</p>
-    <div class="mi-links">${npcChips}${chChips}</div>
+  const prevPin = idx > 0 ? MAP_PINS[idx - 1] : null;
+  const nextPin = idx < MAP_PINS.length - 1 ? MAP_PINS[idx + 1] : null;
+  const navRow = `<div class="gmap-nav-row">
+    ${prevPin ? `<button type="button" class="btn btn-xs" onclick="openMapSheet('${prevPin.id}', true)">← ${prevPin.name}</button>` : '<span></span>'}
+    ${nextPin ? `<button type="button" class="btn btn-xs" onclick="openMapSheet('${nextPin.id}', true)">${nextPin.name} →</button>` : '<span></span>'}
+  </div>`;
+  document.getElementById('mapLocBody').innerHTML = `
+    <p>${pin.summary}</p>
+    <div class="clue-links">${npcChips}${chChips}</div>
+    ${navRow}
   `;
+  const sheet = document.getElementById('mapLocSheet');
+  sheet.classList.add('is-open');
+  sheet.setAttribute('aria-hidden', 'false');
+  document.getElementById('mapViewport')?.classList.add('has-sheet');
+  if (shouldFocus) gmapFocusPin(pinId);
+  else gmapFocusPin(pinId, gmapState.scale);
 }
 
-function filterMapPins(cat, btn) {
-  btn.parentElement.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.map-pin').forEach(p => {
-    p.classList.toggle('hidden', cat !== 'all' && p.dataset.cat !== cat);
-  });
+function selectMapPin(pinId) {
+  openMapSheet(pinId, true);
 }
 
-function setMapZoom(zoomed) {
-  const st = document.getElementById('mapStage');
-  if (!st) return;
-  st.classList.toggle('is-zoomed', zoomed);
-  document.getElementById('mapZoomRegionBtn')?.classList.toggle('active', zoomed);
-  document.getElementById('mapZoomFullBtn')?.classList.toggle('active', !zoomed);
+function closeMapSheet() {
+  const sheet = document.getElementById('mapLocSheet');
+  if (!sheet) return;
+  sheet.classList.remove('is-open', 'is-expanded');
+  sheet.style.transform = '';
+  sheet.setAttribute('aria-hidden', 'true');
+  document.getElementById('mapViewport')?.classList.remove('has-sheet');
+  document.querySelectorAll('.gmap-pin').forEach(el => el.classList.remove('active'));
+  gmapState.selectedId = '';
+}
+
+function renderMapSearchList(query) {
+  const q = (query || '').trim().toLowerCase();
+  const list = MAP_PINS.filter(p => !q || (p.name + ' ' + p.badge + ' ' + p.summary).toLowerCase().includes(q));
+  const box = document.getElementById('mapSearchList');
+  if (!box) return;
+  box.innerHTML = list.length
+    ? list.map(p => `<button type="button" class="gmap-search-item" onclick="openMapSheet('${p.id}', true)"><strong>${p.name}</strong><small>${p.badge}</small></button>`).join('')
+    : '<div style="padding:12px;text-align:center;font-size:12.5px;color:var(--muted)">Ничего не найдено</div>';
+}
+
+function toggleMapSearch() {
+  const pop = document.getElementById('mapSearchPop');
+  if (!pop) return;
+  if (!pop.hidden) { closeMapSearch(); return; }
+  closeMapSheet();
+  pop.hidden = false;
+  const inp = document.getElementById('mapSearchInput');
+  if (inp) { inp.value = ''; renderMapSearchList(''); setTimeout(() => inp.focus(), 40); }
+}
+
+function closeMapSearch() {
+  const pop = document.getElementById('mapSearchPop');
+  if (pop) pop.hidden = true;
 }
 
 function toggleMapFullscreen() {
+  const sh = document.getElementById('mapShell');
+  const btn = document.getElementById('mapFsBtn');
+  if (!sh) return;
+  const isFs = sh.classList.toggle('fullscreen');
+  if (btn) btn.textContent = isFs ? 'Свернуть' : 'Крупно';
+  setTimeout(() => gmapApply(false), 40);
+}
+
+(function initGmapInteractions() {
   const vp = document.getElementById('mapViewport');
   if (!vp) return;
-  const isFs = vp.classList.toggle('map-fullscreen');
-  document.body.style.overflow = isFs ? 'hidden' : '';
-}
+  const pointers = new Map();
+  let lastDist = 0, lastMid = null, dragMoved = false, startX = 0, startY = 0;
+
+  vp.addEventListener('pointerdown', e => {
+    if (e.target.closest('.gmap-float-bar, .gmap-loc-sheet, .gmap-search-pop')) return;
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    if (!gmapState.init) gmapResetView(true);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) {
+      dragMoved = false; startX = e.clientX; startY = e.clientY;
+    } else if (pointers.size === 2) {
+      try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+      const pts = Array.from(pointers.values());
+      lastDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      lastMid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+    }
+  });
+
+  vp.addEventListener('pointermove', e => {
+    if (!pointers.has(e.pointerId)) return;
+    const prev = pointers.get(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) {
+      const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+      if (!dragMoved && Math.hypot(e.clientX - startX, e.clientY - startY) > 6) {
+        dragMoved = true;
+        vp.classList.add('dragging');
+        try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      if (dragMoved) {
+        gmapState.x += dx; gmapState.y += dy;
+        gmapApply(false);
+      }
+    } else if (pointers.size === 2) {
+      dragMoved = true;
+      const pts = Array.from(pointers.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+      if (lastDist > 0 && lastMid) {
+        const rect = vp.getBoundingClientRect();
+        const mx = mid.x - rect.left, my = mid.y - rect.top;
+        const nextScale = Math.max(0.32, Math.min(3.6, gmapState.scale * (dist / lastDist)));
+        const ratio = nextScale / gmapState.scale;
+        gmapState.x = mx - (mx - gmapState.x) * ratio + (mid.x - lastMid.x);
+        gmapState.y = my - (my - gmapState.y) * ratio + (mid.y - lastMid.y);
+        gmapState.scale = nextScale;
+        gmapApply(false);
+      }
+      lastDist = dist; lastMid = mid;
+    }
+  });
+
+  const endPtr = e => {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) { lastDist = 0; lastMid = null; }
+    if (pointers.size === 0) vp.classList.remove('dragging');
+  };
+  vp.addEventListener('pointerup', endPtr);
+  vp.addEventListener('pointercancel', endPtr);
+
+  vp.addEventListener('click', e => {
+    if (dragMoved) { e.stopPropagation(); e.preventDefault(); dragMoved = false; return; }
+    if (!e.target.closest('.gmap-pin, .gmap-float-bar, .gmap-loc-sheet, .gmap-search-pop')) {
+      closeMapSearch();
+      if (document.getElementById('mapLocSheet')?.classList.contains('is-open')) closeMapSheet();
+    }
+  }, true);
+
+  vp.addEventListener('wheel', e => {
+    if (e.target.closest('.gmap-loc-sheet, .gmap-search-pop')) return;
+    e.preventDefault();
+    if (!gmapState.init) gmapResetView(true);
+    const rect = vp.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const nextScale = Math.max(0.32, Math.min(3.6, gmapState.scale * (e.deltaY < 0 ? 1.18 : 0.85)));
+    const ratio = nextScale / gmapState.scale;
+    gmapState.x = mx - (mx - gmapState.x) * ratio;
+    gmapState.y = my - (my - gmapState.y) * ratio;
+    gmapState.scale = nextScale;
+    gmapApply(false);
+  }, { passive: false });
+
+  // Swipeable bottom sheet handle & gesture (exact Grimoire 3.9.3 UX!)
+  const sheet = document.getElementById('mapLocSheet');
+  const handle = document.getElementById('mapSheetHandle');
+  const body = document.getElementById('mapLocBody');
+  if (handle && sheet) {
+    handle.onclick = () => { if (sheet.classList.contains('is-open')) sheet.classList.toggle('is-expanded'); };
+    let sy = 0, tracking = false, dy = 0, onHead = false;
+    sheet.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1 || !sheet.classList.contains('is-open')) return;
+      onHead = !!e.target.closest('.gmap-sheet-drag, .gmap-sheet-head');
+      if (!onHead && body && body.scrollTop > 2) return;
+      sy = e.touches[0].clientY; tracking = true; dy = 0;
+    }, { passive: true });
+    sheet.addEventListener('touchmove', e => {
+      if (!tracking || e.touches.length !== 1) return;
+      const d = e.touches[0].clientY - sy;
+      if (!onHead && d < 0) { tracking = false; return; }
+      dy = d;
+      if (d > 0) { sheet.style.transition = 'none'; sheet.style.transform = `translate3d(0, ${Math.min(d, 260)}px, 0)`; }
+    }, { passive: true });
+    const endSheet = () => {
+      if (!tracking) return;
+      tracking = false; sheet.style.transition = '';
+      if (dy > 52) closeMapSheet();
+      else if (onHead && dy < -36) { sheet.style.transform = ''; sheet.classList.add('is-expanded'); }
+      else sheet.style.transform = '';
+      dy = 0;
+    };
+    sheet.addEventListener('touchend', endSheet, { passive: true });
+    sheet.addEventListener('touchcancel', endSheet, { passive: true });
+  }
+})();
 
 let activeBoardKey = 'prival';
 const cbState = {
@@ -9102,8 +9438,6 @@ function cbResetView(key) {
   if (!vp) return;
   const vw = vp.clientWidth || window.innerWidth;
   const vh = vp.clientHeight || 500;
-  // On narrow mobile screens, start nicely zoomed (~0.88x) centered on hub (480, 238) so cards are crisp & readable like Yandex Maps!
-  // On desktop, fit the whole 960x480 diagram cleanly with breathing room.
   const fitScale = Math.min((vw - 24) / 960, (vh - 24) / 480);
   const startScale = vw <= 680 ? Math.max(0.84, fitScale) : Math.min(1.12, Math.max(0.65, fitScale));
   cbState[k] = {
@@ -9130,12 +9464,11 @@ function cbZoomStep(factor) {
 }
 
 function toggleBoardFullscreen() {
-  const sh = document.getElementById('boardShell');
+  const card = document.getElementById('boardCard');
   const btn = document.getElementById('cbFsBtn');
-  if (!sh) return;
-  const isFs = sh.classList.toggle('cb-fullscreen');
-  document.body.style.overflow = isFs ? 'hidden' : '';
-  if (btn) btn.textContent = isFs ? '✕' : '⛶';
+  if (!card) return;
+  const isFs = card.classList.toggle('fullscreen');
+  if (btn) btn.textContent = isFs ? 'Свернуть' : 'Крупно';
   setTimeout(() => cbResetView(activeBoardKey), 40);
 }
 
@@ -9170,14 +9503,13 @@ function toggleBoardMode() {
     vp.addEventListener('pointerdown', e => {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
       if (!cbState[key].init) cbResetView(key);
-      vp.setPointerCapture(e.pointerId);
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pointers.size === 1) {
         dragMoved = false;
         startX = e.clientX;
         startY = e.clientY;
-        vp.classList.add('dragging');
       } else if (pointers.size === 2) {
+        try { vp.setPointerCapture(e.pointerId); } catch (_) {}
         const pts = Array.from(pointers.values());
         lastDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
         lastMid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
@@ -9193,10 +9525,16 @@ function toggleBoardMode() {
       if (pointers.size === 1) {
         const dx = e.clientX - prev.x;
         const dy = e.clientY - prev.y;
-        if (Math.hypot(e.clientX - startX, e.clientY - startY) > 6) dragMoved = true;
-        st.x += dx;
-        st.y += dy;
-        cbApply(key);
+        if (!dragMoved && Math.hypot(e.clientX - startX, e.clientY - startY) > 6) {
+          dragMoved = true;
+          vp.classList.add('dragging');
+          try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        if (dragMoved) {
+          st.x += dx;
+          st.y += dy;
+          cbApply(key);
+        }
       } else if (pointers.size === 2) {
         dragMoved = true;
         const pts = Array.from(pointers.values());
@@ -9355,7 +9693,7 @@ function syncNpcSearchMob(val) {
   if (mc) mc.textContent = cnt.replace('Показано ', '');
 }
 
-selectMapPin('pin_prival');
+// Initial state: map sheet closed so full map shines edge-to-edge on first open!
 
 
 function handleHash() {
